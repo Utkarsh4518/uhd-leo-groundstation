@@ -1,0 +1,47 @@
+diff --git a/host/lib/rfnoc/chdr_ctrl_endpoint.cpp b/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
+index 8c1a6c7..19e0e20 100644
+--- a/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
++++ b/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
+@@ -12,7 +12,9 @@
+ #include <uhdlib/rfnoc/chdr_ctrl_endpoint.hpp>
+ #include <uhdlib/rfnoc/chdr_packet_writer.hpp>
+ #include <boost/format.hpp>
++#include <algorithm>
+ #include <atomic>
++#include <cstdlib>
+ #include <chrono>
+ #include <mutex>
+ #include <thread>
+@@ -126,6 +128,21 @@ private:
+         // - Pull packets from the base transport
+         // - Route them based on the dst_port
+         // - Pass them to the ctrlport_endpoint for additional processing
++        // Groundstation project experiment: UHD_CTRL_POLL_SLEEP_US=T sleeps T us
++        // between empty polls instead of sleep_for(1 ns). A 1 ns sleep still
++        // costs a full timer sleep/wake-up (~50-60 us with the default 50 us
++        // timer slack), so the stock loop wakes ~17,000 times/s with no control
++        // traffic (measured: 4.7% of a core, idle). A longer sleep trades
++        // wake-ups for up to T us of extra control-reply latency.
++        // Blocking in poll() instead (get_recv_buff(T ms)) was tried and hangs
++        // device init: the control link is shared with the management client
++        // through inline_io_service, which has no locking, so a thread parked
++        // inside the link races with the other user (the FIXME below).
++        // Unset = stock behaviour.
++        static const long poll_sleep_us = [] {
++            const char* v = std::getenv("UHD_CTRL_POLL_SLEEP_US");
++            return v ? std::max(0L, std::atol(v)) : -1L;
++        }();
+         while (not _stop_recv_thread) {
+             // FIXME Move lock back once have threaded_io_service
+             std::unique_lock<std::mutex> lock(_mutex);
+@@ -159,6 +176,10 @@ private:
+             } else {
+                 // FIXME Move lock back to lock_guard once have threaded_io_service
+                 lock.unlock();
++                if (poll_sleep_us >= 0) {
++                    std::this_thread::sleep_for(std::chrono::microseconds(poll_sleep_us));
++                    continue;
++                }
+                 // Be a good citizen and yield if no packet is processed
+                 constexpr auto MIN_DUR = std::chrono::nanoseconds(1);
+                 std::this_thread::sleep_for(MIN_DUR);

@@ -1,0 +1,1422 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1258" width="1200" height="1258" role="img" aria-label="UHD RX 61.44 Msps, STRS frequency: uhd">
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#9c9c9c; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#6b6b6b; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; fill: var(--ink2); }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .f { fill: #ffffff; }
+  .fd { fill: #0b0b0b; }
+</style>
+<rect width="1200" height="1258" fill="var(--surface)"/>
+<text class="title" x="10" y="24">UHD RX 61.44 Msps, STRS frequency: uhd</text>
+<text x="10" y="42">2164 samples of software cpu-clock at 997 Hz (WSL2 has no hardware PMU); width = share of samples</text>
+<g><title>all [all] 2164 samples, 100.0%</title><rect x="10.00" y="1203" width="1179.50" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.00" y="1215">all</text>
+</g>
+<g><title>benchmark_rate [thread] 1 samples, 0.0%</title><rect x="10.00" y="1186" width="0.30" height="16" rx="2" fill="var(--s5)"/>
+</g>
+<g><title>clone3 [libc.so.6] 1 samples, 0.0%</title><rect x="10.00" y="1169" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>start_thread [libc.so.6] 1 samples, 0.0%</title><rect x="10.00" y="1152" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 1 samples, 0.0%</title><rect x="10.00" y="1135" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>task_impl::task_loop() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1118" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::mpmd::mpmd_mboard_impl::make_claim_loop_task()::{lambda()#1}::operator() const [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1101" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::mpmd::mpmd_mboard_impl::claim() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1084" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>rpc_client_impl::reclaim() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1067" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>mpm_server::MpmServerService::Stub::Reclaim() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1050" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>grpc::internal::BlockingUnaryCallImpl&lt;…&gt;::BlockingUnaryCallImpl() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1033" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>grpc::internal::CallOpSet&lt;…&gt;::ContinueFillOpsAfterInterception() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="10.00" y="1016" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>grpc_call_start_batch [libgrpc.so.29.0.0] 1 samples, 0.0%</title><rect x="10.00" y="999" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>grpc_core::ExecCtx::Flush() [libgrpc.so.29.0.0] 1 samples, 0.0%</title><rect x="10.00" y="982" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>grpc_combiner_continue_exec_ctx() [libgrpc.so.29.0.0] 1 samples, 0.0%</title><rect x="10.00" y="965" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 1 samples, 0.0%</title><rect x="10.00" y="948" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 1 samples, 0.0%</title><rect x="10.00" y="931" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 1 samples, 0.0%</title><rect x="10.00" y="914" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>tcp_send() [libgrpc.so.29.0.0] 1 samples, 0.0%</title><rect x="10.00" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__libc_sendmsg [libc.so.6] 1 samples, 0.0%</title><rect x="10.00" y="880" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__libc_sendmsg [libc.so.6] 1 samples, 0.0%</title><rect x="10.00" y="863" width="0.30" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="846" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="829" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="812" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__x64_sys_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="795" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__sys_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="778" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>___sys_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="761" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>____sys_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="744" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>inet6_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="727" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_sendmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="710" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_sendmsg_locked [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_push [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="676" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__tcp_push_pending_frames [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_write_xmit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="642" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__tcp_transmit_skb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="625" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_queue_xmit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="608" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_queue_xmit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="591" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_local_out [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="574" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_output [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="557" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_finish_output [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="540" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_finish_output [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="523" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_finish_output2 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="506" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__dev_queue_xmit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="489" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__local_bh_enable_ip [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="472" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_softirq.part.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="455" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__do_softirq [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="438" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="421" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>net_rx_action [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="404" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__napi_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="387" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>process_backlog [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="370" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_receive_skb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="353" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_receive_skb_one_core [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="336" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_rcv [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="319" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_local_deliver [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="302" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_local_deliver_finish [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="285" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_protocol_deliver_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="268" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_v4_rcv [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="251" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_v4_do_rcv [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="234" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_rcv_established [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="217" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_data_queue [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="200" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tcp_data_ready [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="183" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="166" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="149" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="132" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="10.00" y="115" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>bmark_rx_stream [thread] 1646 samples, 76.1%</title><rect x="10.55" y="1186" width="897.04" height="16" rx="2" fill="var(--s5)"/>
+<text class="f" x="13.55" y="1198">bmark_rx_stream</text>
+</g>
+<g><title>clone3 [libc.so.6] 1646 samples, 76.1%</title><rect x="10.55" y="1169" width="897.04" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="13.55" y="1181">clone3</text>
+</g>
+<g><title>start_thread [libc.so.6] 1646 samples, 76.1%</title><rect x="10.55" y="1152" width="897.04" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="13.55" y="1164">start_thread</text>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 1646 samples, 76.1%</title><rect x="10.55" y="1135" width="897.04" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="13.55" y="1147">[unknown]</text>
+</g>
+<g><title>_M_run [inlined] 1646 samples, 76.1%</title><rect x="10.55" y="1118" width="897.04" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.55" y="1130">_M_run</text>
+</g>
+<g><title>operator() [inlined] 1646 samples, 76.1%</title><rect x="10.55" y="1101" width="897.04" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.55" y="1113">operator()</text>
+</g>
+<g><title>_M_invoke&lt;…&gt; [inlined] 1646 samples, 76.1%</title><rect x="10.55" y="1084" width="897.04" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.55" y="1096">_M_invoke&lt;…&gt;</text>
+</g>
+<g><title>__invoke&lt;…&gt; [inlined] 1646 samples, 76.1%</title><rect x="10.55" y="1067" width="897.04" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.55" y="1079">__invoke&lt;…&gt;</text>
+</g>
+<g><title>__invoke_impl&lt;…&gt; [inlined] 1646 samples, 76.1%</title><rect x="10.55" y="1050" width="897.04" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="13.55" y="1062">__invoke_impl&lt;…&gt;</text>
+</g>
+<g><title>std::thread::_State_impl&lt;…&gt;::_M_run() [benchmark_rate] 1646 samples, 76.1%</title><rect x="10.55" y="1033" width="897.04" height="16" rx="2" fill="var(--s4)"/>
+<text class="fd" x="13.55" y="1045">std::thread::_State_impl&lt;…&gt;::_M_run()</text>
+</g>
+<g><title>benchmark_rx_rate() [benchmark_rate] 1646 samples, 76.1%</title><rect x="10.55" y="1016" width="897.04" height="16" rx="2" fill="var(--s4)"/>
+<text class="fd" x="13.55" y="1028">benchmark_rx_rate()</text>
+</g>
+<g><title>std::__shared_ptr_access&lt;…&gt; [__gnu_cxx::_Lock_policy)2, false, false&gt;::_M_get() const+0x580 (inlined] 4 samples, 0.2%</title><rect x="10.55" y="999" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__shared_ptr_access&lt;…&gt; [__gnu_cxx::_Lock_policy)2, false, false&gt;::_M_get() const+0x580 (inlined] 4 samples, 0.2%</title><rect x="10.55" y="982" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__shared_ptr&lt;…&gt; [__gnu_cxx::_Lock_policy)2&gt;::get() const+0x580 (inlined] 4 samples, 0.2%</title><rect x="10.55" y="965" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_impl&lt;…&gt;::get_num_channels() const [libuhd.so.4.11.0] 7 samples, 0.3%</title><rect x="12.73" y="999" width="3.32" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_zero_copy&lt;…&gt;::get_num_channels() const [inlined] 1 samples, 0.0%</title><rect x="12.73" y="982" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::vector&lt;…&gt;::size() const [inlined] 1 samples, 0.0%</title><rect x="12.73" y="965" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_impl&lt;…&gt;::recv() [libuhd.so.4.11.0] 1617 samples, 74.7%</title><rect x="16.54" y="999" width="881.23" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="19.54" y="1011">uhd::transport::rx_streamer_impl&lt;…&gt;::recv()</text>
+</g>
+<g><title>uhd::rx_metadata_t::rx_metadata_t() [inlined] 18 samples, 0.8%</title><rect x="16.54" y="982" width="9.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rx_metadata_t::reset() [inlined] 8 samples, 0.4%</title><rect x="16.54" y="965" width="3.86" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::time_spec_t::time_spec_t() [libuhd.so.4.11.0] 4 samples, 0.2%</title><rect x="16.54" y="948" width="1.68" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::time_spec_t::time_spec_t()@plt [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="18.72" y="948" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::time_spec_t::time_spec_t() [libuhd.so.4.11.0] 10 samples, 0.5%</title><rect x="20.91" y="965" width="4.95" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::detail::eov_data_wrapper::eov_data_wrapper() [inlined] 1 samples, 0.0%</title><rect x="26.36" y="982" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_impl&lt;…&gt;::_recv_one_packet() [inlined] 1590 samples, 73.5%</title><rect x="26.90" y="982" width="866.51" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="29.90" y="994">uhd::transport::rx_streamer_impl&lt;…&gt;::_recv_one_packet()</text>
+</g>
+<g><title>uhd::ref_vector&lt;…&gt;::ref_vector&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="26.90" y="965" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_impl&lt;…&gt;::_convert_to_out_buff() [inlined] 234 samples, 10.8%</title><rect x="27.99" y="965" width="127.10" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="30.99" y="977">uhd::transport::rx…</text>
+</g>
+<g><title>uhd::convert::converter::conv() [inlined] 81 samples, 3.7%</title><rect x="27.99" y="948" width="43.67" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="30.99" y="960">uhd::…</text>
+</g>
+<g><title>__convert_sc16_chdr_1_fc32_1_PRIORITY_SIMD::operator() [libuhd.so.4.11.0] 77 samples, 3.6%</title><rect x="27.99" y="931" width="41.49" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="30.99" y="943">__co…</text>
+</g>
+<g><title>_mm_cvtepi32_ps() [inlined] 12 samples, 0.6%</title><rect x="27.99" y="914" width="6.04" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>_mm_mul_ps() [inlined] 13 samples, 0.6%</title><rect x="34.54" y="914" width="6.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>_mm_store_ps() [inlined] 8 samples, 0.4%</title><rect x="41.63" y="914" width="3.86" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>_mm_unpackhi_epi16() [inlined] 14 samples, 0.6%</title><rect x="45.99" y="914" width="7.13" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>_mm_unpacklo_epi16() [inlined] 14 samples, 0.6%</title><rect x="53.62" y="914" width="7.13" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void chdr_sc16_to_xx&lt;…&gt;() [inlined] 5 samples, 0.2%</title><rect x="61.26" y="914" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::complex&lt;…&gt; chdr_sc16_x1_to_xx&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="61.26" y="897" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_zero_copy&lt;…&gt;::release_recv_buff() [inlined] 152 samples, 7.0%</title><rect x="72.16" y="948" width="82.38" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="75.16" y="960">uhd::transp…</text>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator-() const [inlined] 1 samples, 0.0%</title><rect x="72.16" y="931" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::get() const [inlined] 1 samples, 0.0%</title><rect x="72.16" y="914" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::_M_ptr() const [inlined] 1 samples, 0.0%</title><rect x="72.16" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator=() [inlined] 2 samples, 0.1%</title><rect x="72.71" y="931" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_data&lt;…&gt;::operator=() [inlined] 2 samples, 0.1%</title><rect x="72.71" y="914" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::operator=() [inlined] 2 samples, 0.1%</title><rect x="72.71" y="897" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::reset() [inlined] 2 samples, 0.1%</title><rect x="72.71" y="880" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::unique_ptr() [inlined] 2 samples, 0.1%</title><rect x="73.80" y="931" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_data&lt;…&gt;::__uniq_ptr_data() [inlined] 2 samples, 0.1%</title><rect x="73.80" y="914" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::__uniq_ptr_impl() [inlined] 2 samples, 0.1%</title><rect x="73.80" y="897" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::tuple&lt;…&gt;::tuple() [inlined] 2 samples, 0.1%</title><rect x="73.80" y="880" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Tuple_impl&lt;…&gt;::_Tuple_impl() [inlined] 2 samples, 0.1%</title><rect x="73.80" y="863" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::vector&lt;…&gt;::operator[]() [inlined] 2 samples, 0.1%</title><rect x="74.89" y="931" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::release_recv_buff() [inlined] 143 samples, 6.6%</title><rect x="75.98" y="931" width="77.48" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="78.98" y="943">uhd::rfnoc…</text>
+</g>
+<g><title>std::__shared_ptr_access&lt;…&gt; [__gnu_cxx::_Lock_policy)2, false, false&gt;::_M_get() const+0x580 (inlined] 1 samples, 0.0%</title><rect x="75.98" y="914" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__shared_ptr_access&lt;…&gt; [__gnu_cxx::_Lock_policy)2, false, false&gt;::_M_get() const+0x580 (inlined] 1 samples, 0.0%</title><rect x="75.98" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__shared_ptr&lt;…&gt; [__gnu_cxx::_Lock_policy)2&gt;::get() const+0x580 (inlined] 1 samples, 0.0%</title><rect x="75.98" y="880" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>virtual thunk to uhd::transport::inline_recv_io::release_recv_buff() [libuhd.so.4.11.0] 142 samples, 6.6%</title><rect x="76.52" y="914" width="76.93" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="79.52" y="926">virtual th…</text>
+</g>
+<g><title>_M_invoke [inlined] 114 samples, 5.3%</title><rect x="76.52" y="897" width="61.66" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="79.52" y="909">_M_invo…</text>
+</g>
+<g><title>__invoke_r&lt;…&gt; [inlined] 114 samples, 5.3%</title><rect x="76.52" y="880" width="61.66" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="79.52" y="892">__invok…</text>
+</g>
+<g><title>__invoke_impl&lt;…&gt; [inlined] 114 samples, 5.3%</title><rect x="76.52" y="863" width="61.66" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="79.52" y="875">__invok…</text>
+</g>
+<g><title>operator() [inlined] 114 samples, 5.3%</title><rect x="76.52" y="846" width="61.66" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="79.52" y="858">operato…</text>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_fc_callback() [inlined] 114 samples, 5.3%</title><rect x="76.52" y="829" width="61.66" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="79.52" y="841">uhd::rf…</text>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 12 samples, 0.6%</title><rect x="76.52" y="812" width="6.04" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::unique_ptr() [inlined] 1 samples, 0.0%</title><rect x="83.07" y="812" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_data&lt;…&gt;::__uniq_ptr_data() [inlined] 1 samples, 0.0%</title><rect x="83.07" y="795" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::__uniq_ptr_impl() [inlined] 1 samples, 0.0%</title><rect x="83.07" y="778" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::tuple&lt;…&gt;::tuple() [inlined] 1 samples, 0.0%</title><rect x="83.07" y="761" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Tuple_impl&lt;…&gt;::_Tuple_impl() [inlined] 1 samples, 0.0%</title><rect x="83.07" y="744" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_round_pkt_size() [inlined] 1 samples, 0.0%</title><rect x="83.61" y="812" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_send_fc_response() [inlined] 81 samples, 3.7%</title><rect x="84.16" y="812" width="43.67" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="87.16" y="824">uhd::…</text>
+</g>
+<g><title>uhd::rfnoc::detail::rx_flow_ctrl_sender::send_strs() [libuhd.so.4.11.0] 80 samples, 3.7%</title><rect x="84.16" y="795" width="43.12" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="87.16" y="807">uhd:…</text>
+</g>
+<g><title>uhd::rfnoc::chdr::chdr_packet_writer_specific&lt;…&gt;::refresh() [libuhd.so.4.11.0] 6 samples, 0.3%</title><rect x="84.16" y="778" width="2.77" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="84.16" y="761" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="84.16" y="744" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::rfnoc::chdr::chdr_header::get_pkt_type() const [inlined] 1 samples, 0.0%</title><rect x="84.16" y="727" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr::packet_type_t uhd::rfnoc::chdr::chdr_header::get_field&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="84.16" y="710" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr::strs_payload::serialize() [libuhd.so.4.11.0] 3 samples, 0.1%</title><rect x="84.70" y="761" width="1.14" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::function&lt;…&gt; [unsigned long)&gt;::operator()(unsigned long) const+0xf0 (inlined] 3 samples, 0.1%</title><rect x="84.70" y="744" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Function_handler&lt;…&gt; [libuhd.so.4.11.0] 2 samples, 0.1%</title><rect x="84.70" y="727" width="0.59" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::enable_if&lt;…&gt; [*&amp;)(unsigned long), unsigned long&gt;, unsigned long&gt;::type std::__invoke_r&lt;unsigned long, unsigned long (*&amp;)(unsigned long), unsigned long&gt;(unsigned long (*&amp;)(unsigned long), unsigned long&amp;&amp;)+0xa (inlined] 1 samples, 0.0%</title><rect x="84.70" y="710" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>unsigned long std::__invoke_impl&lt;…&gt; [*&amp;)(unsigned long), unsigned long&gt;(std::__invoke_other, unsigned long (*&amp;)(unsigned long), unsigned long&amp;&amp;)+0xa (inlined] 1 samples, 0.0%</title><rect x="84.70" y="693" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>unsigned long uhd::htowx&lt;…&gt;() [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="85.79" y="727" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::send_link_base&lt;…&gt;::get_send_frame_size() const [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="87.43" y="778" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::send_link_base&lt;…&gt;::release_send_buff() [libuhd.so.4.11.0] 71 samples, 3.3%</title><rect x="87.98" y="778" width="38.22" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="90.98" y="790">uhd:…</text>
+</g>
+<g><title>__libc_send [inlined] 70 samples, 3.2%</title><rect x="87.98" y="761" width="37.67" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="90.98" y="773">__li…</text>
+</g>
+<g><title>__libc_send [inlined] 69 samples, 3.2%</title><rect x="87.98" y="744" width="37.12" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="90.98" y="756">__li…</text>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 69 samples, 3.2%</title><rect x="87.98" y="727" width="37.12" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="90.98" y="739">entr…</text>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 69 samples, 3.2%</title><rect x="87.98" y="710" width="37.12" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="90.98" y="722">do_s…</text>
+</g>
+<g><title>__x64_sys_sendto [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="87.98" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="88.52" y="693" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 66 samples, 3.0%</title><rect x="89.61" y="693" width="35.49" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="92.61" y="705">x64…</text>
+</g>
+<g><title>__x64_sys_sendto [[kernel.kallsyms]] 66 samples, 3.0%</title><rect x="89.61" y="676" width="35.49" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="92.61" y="688">__x…</text>
+</g>
+<g><title>__sys_sendto [[kernel.kallsyms]] 66 samples, 3.0%</title><rect x="89.61" y="659" width="35.49" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="92.61" y="671">__s…</text>
+</g>
+<g><title>inet_sendmsg [[kernel.kallsyms]] 66 samples, 3.0%</title><rect x="89.61" y="642" width="35.49" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="92.61" y="654">ine…</text>
+</g>
+<g><title>udp_send_skb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="89.61" y="625" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_sendmsg [[kernel.kallsyms]] 64 samples, 3.0%</title><rect x="90.16" y="625" width="34.40" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="93.16" y="637">udp…</text>
+</g>
+<g><title>__rcu_read_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="90.16" y="608" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_make_skb [[kernel.kallsyms]] 12 samples, 0.6%</title><rect x="90.70" y="608" width="6.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_append_data [[kernel.kallsyms]] 10 samples, 0.5%</title><rect x="90.70" y="591" width="4.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_generic_getfrag [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="90.70" y="574" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__check_object_size [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="90.70" y="557" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__virt_addr_valid [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="90.70" y="540" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>in_lock_functions [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="90.70" y="523" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_copy_from_iter [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="91.79" y="557" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_alloc_send_pskb [[kernel.kallsyms]] 6 samples, 0.3%</title><rect x="92.34" y="574" width="2.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>alloc_skb_with_frags [[kernel.kallsyms]] 6 samples, 0.3%</title><rect x="92.34" y="557" width="2.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__alloc_skb [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="92.34" y="540" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmalloc_reserve [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="92.34" y="523" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmem_cache_alloc_node [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="92.34" y="506" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmem_cache_alloc_node [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="92.88" y="523" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmem_cache_alloc_node [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="95.06" y="540" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_make_skb [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="96.16" y="591" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sk_dst_check [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="97.25" y="608" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp4_hwcsum [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="98.34" y="608" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_send_skb [[kernel.kallsyms]] 48 samples, 2.2%</title><rect x="98.88" y="608" width="25.67" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_send_skb [[kernel.kallsyms]] 46 samples, 2.1%</title><rect x="98.88" y="591" width="24.58" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_local_out [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="98.88" y="574" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>nf_hook_slow [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="98.88" y="557" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>netlbl_enabled [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="98.88" y="540" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_output [[kernel.kallsyms]] 44 samples, 2.0%</title><rect x="99.97" y="574" width="23.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_finish_output [[kernel.kallsyms]] 39 samples, 1.8%</title><rect x="99.97" y="557" width="20.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__ip_finish_output [[kernel.kallsyms]] 39 samples, 1.8%</title><rect x="99.97" y="540" width="20.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_finish_output2 [[kernel.kallsyms]] 38 samples, 1.8%</title><rect x="99.97" y="523" width="20.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__dev_queue_xmit [[kernel.kallsyms]] 35 samples, 1.6%</title><rect x="99.97" y="506" width="18.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__local_bh_enable_ip [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="99.97" y="489" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_softirq.part.0 [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="99.97" y="472" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__do_softirq [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="99.97" y="455" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__this_cpu_preempt_check [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="99.97" y="438" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 16 samples, 0.7%</title><rect x="100.52" y="438" width="8.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>net_rx_action [[kernel.kallsyms]] 15 samples, 0.7%</title><rect x="100.52" y="421" width="7.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__napi_poll [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="100.52" y="404" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>process_backlog [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="100.52" y="387" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_receive_skb [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="100.52" y="370" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_receive_skb_one_core [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="100.52" y="353" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_receive_skb_core.constprop.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="100.52" y="336" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__this_cpu_preempt_check [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="101.06" y="336" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_rcv [[kernel.kallsyms]] 11 samples, 0.5%</title><rect x="101.61" y="336" width="5.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_local_deliver [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="101.61" y="319" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_local_deliver_finish [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="101.61" y="302" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_protocol_deliver_rcu [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="101.61" y="285" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_rcv [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="101.61" y="268" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__udp4_lib_rcv [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="101.61" y="251" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__udp4_lib_lookup [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="101.61" y="234" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp4_lib_lookup2.isra.0 [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="101.61" y="217" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_unicast_rcv_skb [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="102.70" y="234" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_queue_rcv_skb [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="102.70" y="217" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_queue_rcv_one_skb [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="102.70" y="200" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__udp_enqueue_schedule_skb [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="102.70" y="183" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="102.70" y="166" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sk_filter_trim_cap [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="103.79" y="183" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>security_sock_rcv_skb [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="103.79" y="166" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_socket_sock_rcv_skb [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="103.79" y="149" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_sock_rcv_skb_compat [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="103.79" y="132" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_xfrm_sock_rcv_skb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="103.79" y="115" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>avc_has_perm [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="103.79" y="98" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>avc_has_perm_noaudit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="103.79" y="81" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>avc_lookup [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="103.79" y="64" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_rcv_finish_core.constprop.0 [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="105.97" y="319" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ip_rcv_finish_core.constprop.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="107.61" y="336" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>dev_hard_start_xmit [[kernel.kallsyms]] 15 samples, 0.7%</title><rect x="109.24" y="489" width="7.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>loopback_xmit [[kernel.kallsyms]] 12 samples, 0.6%</title><rect x="109.24" y="472" width="6.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__netif_rx [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="109.24" y="455" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>netif_rx_internal [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="109.24" y="438" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>enqueue_to_backlog [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="109.24" y="421" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="109.24" y="404" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>eth_type_trans [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="109.79" y="455" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_wfree [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="110.33" y="455" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="110.33" y="438" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="110.33" y="421" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="110.33" y="404" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_wfree [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="115.79" y="472" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>loopback_xmit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="117.42" y="489" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>nf_hook_slow [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="121.24" y="557" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_ip_postroute [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="121.24" y="540" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_ip_postroute_compat [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="121.24" y="523" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_xfrm_postroute_last [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="121.24" y="506" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>avc_has_perm_noaudit [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="121.24" y="489" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_ip_postroute [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="122.33" y="557" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>uhd::rfnoc::rx_flow_ctrl_state::fc_resp_due() const [inlined] 1 samples, 0.0%</title><rect x="127.78" y="795" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::rx_flow_ctrl_state::xfer_done() [inlined] 1 samples, 0.0%</title><rect x="128.33" y="812" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::recv_link_base&lt;…&gt;::release_recv_buff() [libuhd.so.4.11.0] 6 samples, 0.3%</title><rect x="128.87" y="812" width="2.77" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::_Function_handler&lt;…&gt; [libuhd.so.4.11.0] 5 samples, 0.2%</title><rect x="138.69" y="897" width="2.23" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::rx_streamer_zero_copy&lt;…&gt;::get_recv_buffs() [libuhd.so.4.11.0] 1343 samples, 62.1%</title><rect x="155.59" y="965" width="731.82" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="158.59" y="977">uhd::transport::rx_streamer_zero_copy&lt;…&gt;::get_recv_buffs()</text>
+</g>
+<g><title>uhd::time_spec_t::from_ticks() [libuhd.so.4.11.0] 22 samples, 1.0%</title><rect x="155.59" y="948" width="11.50" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::time_spec_t::time_spec_t() [libuhd.so.4.11.0] 6 samples, 0.3%</title><rect x="155.59" y="931" width="2.77" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::time_spec_t::time_spec_t()@plt [libuhd.so.4.11.0] 2 samples, 0.1%</title><rect x="158.86" y="931" width="0.59" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::transport::get_aligned_buffs&lt;…&gt;::operator() [libuhd.so.4.11.0] 1287 samples, 59.5%</title><rect x="167.59" y="948" width="701.28" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="170.59" y="960">uhd::transport::get_aligned_buffs&lt;…&gt;::operator()</text>
+</g>
+<g><title>boost::dynamic_bitset&lt;…&gt;::any() const [inlined] 1 samples, 0.0%</title><rect x="167.59" y="931" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>boost::dynamic_bitset&lt;…&gt;::find_first() const [inlined] 3 samples, 0.1%</title><rect x="168.13" y="931" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>boost::dynamic_bitset&lt;…&gt;::m_do_find_from() const [inlined] 3 samples, 0.1%</title><rect x="168.13" y="914" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>boost::dynamic_bitset&lt;…&gt;::set() [inlined] 7 samples, 0.3%</title><rect x="169.77" y="931" width="3.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>boost::dynamic_bitset&lt;…&gt;::m_zero_unused_bits() [inlined] 2 samples, 0.1%</title><rect x="169.77" y="914" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void std::fill&lt;…&gt;() [inlined] 5 samples, 0.2%</title><rect x="170.86" y="914" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void std::__fill_a&lt;…&gt;() [inlined] 5 samples, 0.2%</title><rect x="170.86" y="897" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void std::__fill_a1&lt;…&gt;() [inlined] 5 samples, 0.2%</title><rect x="170.86" y="880" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__gnu_cxx::__enable_if&lt;…&gt;::__type std::__fill_a1&lt;…&gt;() [inlined] 5 samples, 0.2%</title><rect x="170.86" y="863" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__memset_avx2_unaligned_erms [libc.so.6] 5 samples, 0.2%</title><rect x="170.86" y="846" width="2.23" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>std::enable_if&lt;…&gt;::type std::tuple&lt;…&gt;::operator=&lt;…&gt;() [inlined] 16 samples, 0.7%</title><rect x="173.59" y="931" width="8.22" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void std::_Tuple_impl&lt;…&gt;::_M_assign&lt;…&gt;() [inlined] 16 samples, 0.7%</title><rect x="173.59" y="914" width="8.22" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator=() [inlined] 1 samples, 0.0%</title><rect x="173.59" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_data&lt;…&gt;::operator=() [inlined] 1 samples, 0.0%</title><rect x="173.59" y="880" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::operator=() [inlined] 1 samples, 0.0%</title><rect x="173.59" y="863" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::reset() [inlined] 1 samples, 0.0%</title><rect x="173.59" y="846" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>void std::_Tuple_impl&lt;…&gt;::_M_assign&lt;…&gt;() [inlined] 15 samples, 0.7%</title><rect x="174.13" y="897" width="7.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator-() const [inlined] 1 samples, 0.0%</title><rect x="182.31" y="931" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::get() const [inlined] 1 samples, 0.0%</title><rect x="182.31" y="914" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::_M_ptr() const [inlined] 1 samples, 0.0%</title><rect x="182.31" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::get_recv_buff() [inlined] 1254 samples, 57.9%</title><rect x="182.86" y="931" width="683.29" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="185.86" y="943">uhd::rfnoc::chdr_rx_data_xport::get_recv_buff()</text>
+</g>
+<g><title>std::tuple&lt;…&gt; std::make_tuple&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="182.86" y="914" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::tuple&lt;…&gt;::tuple&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="182.86" y="897" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Tuple_impl&lt;…&gt;::_Tuple_impl&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="182.86" y="880" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Tuple_impl&lt;…&gt;::_Tuple_impl&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="182.86" y="863" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Head_base&lt;…&gt;::_Head_base&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="182.86" y="846" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator bool() const [inlined] 5 samples, 0.2%</title><rect x="183.95" y="914" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::get() const [inlined] 5 samples, 0.2%</title><rect x="183.95" y="897" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::_M_ptr() const [inlined] 5 samples, 0.2%</title><rect x="183.95" y="880" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_is_out_of_sequence() [inlined] 1 samples, 0.0%</title><rect x="186.67" y="914" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_read_data_packet_info() [libuhd.so.4.11.0] 49 samples, 2.3%</title><rect x="187.22" y="914" width="26.22" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 35 samples, 1.6%</title><rect x="187.22" y="897" width="18.59" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::tuple&lt;…&gt; std::make_tuple&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="206.30" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::tuple&lt;…&gt;::tuple&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="206.30" y="880" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Tuple_impl&lt;…&gt;::_Tuple_impl&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="206.30" y="863" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Head_base&lt;…&gt;::_Head_base&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="206.30" y="846" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr::chdr_header::get_seq_num() const [inlined] 1 samples, 0.0%</title><rect x="206.85" y="897" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>unsigned short uhd::rfnoc::chdr::chdr_header::get_field&lt;…&gt;() [inlined] 1 samples, 0.0%</title><rect x="206.85" y="880" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>virtual thunk to uhd::transport::inline_recv_io::get_recv_buff() [libuhd.so.4.11.0] 1186 samples, 54.8%</title><rect x="213.94" y="914" width="646.21" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="216.94" y="926">virtual thunk to uhd::transport::inline_recv_io::get_recv_buff()</text>
+</g>
+<g><title>uhd::transport::inline_io_service::recv() [libuhd.so.4.11.0] 1160 samples, 53.6%</title><rect x="213.94" y="897" width="632.03" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="216.94" y="909">uhd::transport::inline_io_service::recv()</text>
+</g>
+<g><title>_M_invoke [inlined] 4 samples, 0.2%</title><rect x="213.94" y="880" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__invoke_r&lt;…&gt; [inlined] 4 samples, 0.2%</title><rect x="213.94" y="863" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__invoke_impl&lt;…&gt; [inlined] 4 samples, 0.2%</title><rect x="213.94" y="846" width="1.68" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::_Function_handler&lt;…&gt; [libuhd.so.4.11.0] 4 samples, 0.2%</title><rect x="213.94" y="829" width="1.68" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::_Function_handler&lt;…&gt; [libuhd.so.4.11.0] 4 samples, 0.2%</title><rect x="216.12" y="880" width="1.68" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_recv_callback() [libuhd.so.4.11.0] 43 samples, 2.0%</title><rect x="218.30" y="880" width="22.95" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 21 samples, 1.0%</title><rect x="218.30" y="863" width="10.95" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>chdr_packet_impl&lt;…&gt; [libuhd.so.4.11.0] 2 samples, 0.1%</title><rect x="218.30" y="846" width="0.59" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator-() const [inlined] 1 samples, 0.0%</title><rect x="229.75" y="863" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::get() const [inlined] 1 samples, 0.0%</title><rect x="229.75" y="846" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::_M_ptr() const [inlined] 1 samples, 0.0%</title><rect x="229.75" y="829" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_rx_data_xport::_round_pkt_size() [inlined] 2 samples, 0.1%</title><rect x="230.30" y="863" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::rx_flow_ctrl_state::data_received() [inlined] 3 samples, 0.1%</title><rect x="231.39" y="863" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::frame_buff::data() const [inlined] 1 samples, 0.0%</title><rect x="233.02" y="863" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::transport::recv_link_base&lt;…&gt;::get_recv_buff() [libuhd.so.4.11.0] 1078 samples, 49.8%</title><rect x="241.75" y="880" width="587.32" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="244.75" y="892">uhd::transport::recv_link_base&lt;…&gt;::get_recv_buff()</text>
+</g>
+<g><title>__GI___poll [inlined] 304 samples, 14.0%</title><rect x="241.75" y="863" width="165.27" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="244.75" y="875">__GI___poll</text>
+</g>
+<g><title>__GI___pthread_disable_asynccancel [libc.so.6] 15 samples, 0.7%</title><rect x="241.75" y="846" width="7.68" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__GI___pthread_enable_asynccancel [libc.so.6] 5 samples, 0.2%</title><rect x="249.93" y="846" width="2.23" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 252 samples, 11.6%</title><rect x="252.65" y="846" width="136.91" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="255.65" y="858">entry_SYSCALL_64_af…</text>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 249 samples, 11.5%</title><rect x="252.65" y="829" width="135.28" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="255.65" y="841">do_syscall_64</text>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 19 samples, 0.9%</title><rect x="252.65" y="812" width="9.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_exit_to_user_mode [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="263.01" y="812" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>exit_to_user_mode_prepare [[kernel.kallsyms]] 13 samples, 0.6%</title><rect x="263.01" y="795" width="6.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__get_user_8 [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="263.01" y="778" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__put_user_8 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="264.65" y="778" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rseq_handle_notify_resume [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="265.19" y="778" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 215 samples, 9.9%</title><rect x="270.65" y="812" width="116.74" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="273.65" y="824">x64_sys_call</text>
+</g>
+<g><title>__x64_sys_poll [[kernel.kallsyms]] 214 samples, 9.9%</title><rect x="270.65" y="795" width="116.19" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="273.65" y="807">__x64_sys_poll</text>
+</g>
+<g><title>_copy_from_user [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="270.65" y="778" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_sys_poll [[kernel.kallsyms]] 198 samples, 9.1%</title><rect x="271.19" y="778" width="107.47" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="274.19" y="790">do_sys_poll</text>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 12 samples, 0.6%</title><rect x="271.19" y="761" width="6.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fget_light [[kernel.kallsyms]] 11 samples, 0.5%</title><rect x="271.19" y="744" width="5.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rcu_read_unlock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="277.19" y="744" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_copy_from_user [[kernel.kallsyms]] 9 samples, 0.4%</title><rect x="277.74" y="761" width="4.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>poll_freewait [[kernel.kallsyms]] 25 samples, 1.2%</title><rect x="282.64" y="761" width="13.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>remove_wait_queue [[kernel.kallsyms]] 23 samples, 1.1%</title><rect x="282.64" y="744" width="12.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 22 samples, 1.0%</title><rect x="282.64" y="727" width="11.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>schedule_hrtimeout_range [[kernel.kallsyms]] 25 samples, 1.2%</title><rect x="296.28" y="761" width="13.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>schedule_hrtimeout_range_clock [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="296.28" y="744" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hrtimer_init_sleeper [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="296.28" y="727" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__hrtimer_init [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="296.28" y="710" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hrtimer_start_range_ns [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="297.91" y="727" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="297.91" y="710" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_sub [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="297.91" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>schedule [[kernel.kallsyms]] 16 samples, 0.7%</title><rect x="300.64" y="727" width="8.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__schedule [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="300.64" y="710" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>finish_task_switch.isra.0 [[kernel.kallsyms]] 10 samples, 0.5%</title><rect x="300.64" y="693" width="4.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>select_estimate_accuracy [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="309.91" y="761" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ktime_get_ts64 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="309.91" y="744" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_poll [[kernel.kallsyms]] 87 samples, 4.0%</title><rect x="312.09" y="761" width="46.94" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="315.09" y="773">sock_…</text>
+</g>
+<g><title>udp_poll [[kernel.kallsyms]] 70 samples, 3.2%</title><rect x="312.09" y="744" width="37.67" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="315.09" y="756">udp_…</text>
+</g>
+<g><title>__pollwait [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="312.09" y="727" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="312.63" y="727" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>datagram_poll [[kernel.kallsyms]] 39 samples, 1.8%</title><rect x="313.72" y="727" width="20.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__pollwait [[kernel.kallsyms]] 27 samples, 1.2%</title><rect x="313.72" y="710" width="14.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>add_wait_queue [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="313.72" y="693" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="313.72" y="676" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>first_packet_length [[kernel.kallsyms]] 27 samples, 1.2%</title><rect x="334.99" y="727" width="14.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__first_packet_length [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="334.99" y="710" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock_bh [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="336.08" y="710" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock [[kernel.kallsyms]] 16 samples, 0.7%</title><rect x="338.26" y="710" width="8.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 16 samples, 0.7%</title><rect x="338.26" y="693" width="8.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_bh [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="346.99" y="710" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="346.99" y="693" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_sub [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="348.08" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="348.62" y="710" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="359.53" y="761" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>fput [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="379.16" y="778" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ktime_get_ts64 [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="379.70" y="778" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>poll_select_set_timeout [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="381.34" y="778" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>ktime_get_ts64 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="381.34" y="761" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>read_tsc [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="381.89" y="761" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_poll [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="384.07" y="778" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_sys_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="387.34" y="795" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="388.43" y="829" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__libc_recv [libc.so.6] 768 samples, 35.5%</title><rect x="407.51" y="863" width="418.28" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="410.51" y="875">__libc_recv</text>
+</g>
+<g><title>__libc_recv [libc.so.6] 761 samples, 35.2%</title><rect x="407.51" y="846" width="414.46" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="410.51" y="858">__libc_recv</text>
+</g>
+<g><title>__GI___pthread_disable_asynccancel [libc.so.6] 23 samples, 1.1%</title><rect x="407.51" y="829" width="12.04" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__GI___pthread_enable_asynccancel [libc.so.6] 14 samples, 0.6%</title><rect x="420.06" y="829" width="7.13" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 645 samples, 29.8%</title><rect x="427.69" y="829" width="351.21" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="430.69" y="841">entry_SYSCALL_64_after_hwframe</text>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 641 samples, 29.6%</title><rect x="427.69" y="812" width="349.03" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="430.69" y="824">do_syscall_64</text>
+</g>
+<g><title>__x64_sys_recvfrom [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="427.69" y="795" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 45 samples, 2.1%</title><rect x="428.78" y="795" width="24.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 593 samples, 27.4%</title><rect x="453.32" y="795" width="322.85" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="456.32" y="807">x64_sys_call</text>
+</g>
+<g><title>__x64_sys_recvfrom [[kernel.kallsyms]] 591 samples, 27.3%</title><rect x="453.32" y="778" width="321.76" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="456.32" y="790">__x64_sys_recvfrom</text>
+</g>
+<g><title>__sys_recvfrom [[kernel.kallsyms]] 577 samples, 26.7%</title><rect x="453.32" y="761" width="314.13" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="456.32" y="773">__sys_recvfrom</text>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="453.32" y="744" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>security_socket_recvmsg [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="453.86" y="744" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_recvmsg [[kernel.kallsyms]] 525 samples, 24.3%</title><rect x="454.95" y="744" width="285.78" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="457.95" y="756">sock_recvmsg</text>
+</g>
+<g><title>inet_recvmsg [[kernel.kallsyms]] 511 samples, 23.6%</title><rect x="454.95" y="727" width="278.14" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="457.95" y="739">inet_recvmsg</text>
+</g>
+<g><title>__check_object_size [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="454.95" y="710" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_recvmsg [[kernel.kallsyms]] 508 samples, 23.5%</title><rect x="456.04" y="710" width="276.51" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="459.04" y="722">udp_recvmsg</text>
+</g>
+<g><title>__check_object_size [[kernel.kallsyms]] 33 samples, 1.5%</title><rect x="456.04" y="693" width="17.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__check_heap_object [[kernel.kallsyms]] 6 samples, 0.3%</title><rect x="456.04" y="676" width="2.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__virt_addr_valid [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="459.32" y="676" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="459.32" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_sub [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="461.50" y="676" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__consume_stateless_skb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="474.04" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__skb_recv_udp [[kernel.kallsyms]] 141 samples, 6.5%</title><rect x="474.58" y="693" width="76.39" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="477.58" y="705">__skb_recv…</text>
+</g>
+<g><title>__skb_try_recv_from_queue [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="474.58" y="676" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="477.31" y="676" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="477.31" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock_bh [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="478.40" y="676" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>in_lock_functions [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="478.40" y="659" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="479.49" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="487.67" y="676" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="487.67" y="659" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_bh [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="488.76" y="676" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__local_bh_enable_ip [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="488.76" y="659" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_sub [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="488.76" y="642" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 18 samples, 0.8%</title><rect x="489.85" y="659" width="9.32" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__this_cpu_preempt_check [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="499.67" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_sub [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="500.21" y="659" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_rmem_release [[kernel.kallsyms]] 70 samples, 3.2%</title><rect x="501.85" y="676" width="37.67" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="504.85" y="688">udp_…</text>
+</g>
+<g><title>__sk_mem_reduce_allocated [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="501.85" y="659" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>mem_cgroup_uncharge_skmem [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="501.85" y="642" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>mod_memcg_state [[kernel.kallsyms]] 9 samples, 0.4%</title><rect x="501.85" y="625" width="4.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>refill_stock [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="506.76" y="625" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>mod_memcg_state [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="509.48" y="642" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock [[kernel.kallsyms]] 16 samples, 0.7%</title><rect x="511.12" y="659" width="8.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock [[kernel.kallsyms]] 21 samples, 1.0%</title><rect x="519.84" y="659" width="10.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 21 samples, 1.0%</title><rect x="519.84" y="642" width="10.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="531.29" y="659" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_copy_to_iter [[kernel.kallsyms]] 221 samples, 10.2%</title><rect x="551.47" y="693" width="120.01" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="554.47" y="705">_copy_to_iter</text>
+</g>
+<g><title>copyout [[kernel.kallsyms]] 216 samples, 10.0%</title><rect x="551.47" y="676" width="117.28" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="554.47" y="688">copyout</text>
+</g>
+<g><title>_raw_spin_lock_bh [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="671.98" y="693" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_bh [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="673.07" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>check_stack_object [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="673.61" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>copyout [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="674.16" y="693" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>skb_consume_udp [[kernel.kallsyms]] 89 samples, 4.1%</title><rect x="678.52" y="693" width="48.03" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="681.52" y="705">skb_c…</text>
+</g>
+<g><title>__consume_stateless_skb [[kernel.kallsyms]] 88 samples, 4.1%</title><rect x="678.52" y="676" width="47.49" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="681.52" y="688">__con…</text>
+</g>
+<g><title>kfree_skbmem [[kernel.kallsyms]] 26 samples, 1.2%</title><rect x="678.52" y="659" width="13.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmem_cache_free [[kernel.kallsyms]] 25 samples, 1.2%</title><rect x="678.52" y="642" width="13.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__slab_free [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="678.52" y="625" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>slab_update_freelist.constprop.0.isra.0 [[kernel.kallsyms]] 14 samples, 0.6%</title><rect x="678.52" y="608" width="7.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>cache_from_obj [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="687.79" y="625" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>slab_update_freelist.constprop.0.isra.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="688.88" y="625" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kmem_cache_free [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="692.70" y="659" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>skb_release_data [[kernel.kallsyms]] 59 samples, 2.7%</title><rect x="693.79" y="659" width="31.67" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="696.79" y="671">skb…</text>
+</g>
+<g><title>skb_free_head [[kernel.kallsyms]] 46 samples, 2.1%</title><rect x="693.79" y="642" width="24.58" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__kmem_cache_free [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="693.79" y="625" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>kfree [[kernel.kallsyms]] 44 samples, 2.0%</title><rect x="694.88" y="625" width="23.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__kmem_cache_free [[kernel.kallsyms]] 39 samples, 1.8%</title><rect x="694.88" y="608" width="20.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__slab_free [[kernel.kallsyms]] 38 samples, 1.8%</title><rect x="694.88" y="591" width="20.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>put_cpu_partial [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="694.88" y="574" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__unfreeze_partials [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="694.88" y="557" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="694.88" y="540" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>slab_update_freelist.constprop.0.isra.0 [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="695.97" y="574" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__slab_free [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="716.15" y="608" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>skb_release_data [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="726.51" y="676" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_rmem_release [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="727.05" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>security_socket_recvmsg [[kernel.kallsyms]] 6 samples, 0.3%</title><rect x="733.60" y="727" width="2.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_socket_recvmsg [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="733.60" y="710" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_socket_recvmsg [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="736.87" y="727" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_recvmsg [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="739.05" y="727" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sockfd_lookup_light [[kernel.kallsyms]] 33 samples, 1.5%</title><rect x="741.23" y="744" width="17.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 33 samples, 1.5%</title><rect x="741.23" y="727" width="17.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fget_light [[kernel.kallsyms]] 30 samples, 1.4%</title><rect x="741.23" y="710" width="15.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rcu_read_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="741.23" y="693" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rcu_read_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="757.59" y="710" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rcu_read_unlock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="758.13" y="710" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>fput [[kernel.kallsyms]] 11 samples, 0.5%</title><rect x="767.95" y="761" width="5.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>import_single_range [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="773.95" y="761" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sockfd_lookup_light [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="775.04" y="761" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_exit_to_user_mode [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="777.22" y="812" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="778.31" y="812" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>recv@plt [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="826.29" y="863" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>unsigned long const&amp; std::min&lt;…&gt;() [inlined] 2 samples, 0.1%</title><rect x="887.91" y="965" width="0.59" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd_ctrl_ep0001 [thread] 517 samples, 23.9%</title><rect x="908.09" y="1186" width="281.41" height="16" rx="2" fill="var(--s5)"/>
+<text class="f" x="911.09" y="1198">uhd_ctrl_ep0001</text>
+</g>
+<g><title>clone3 [libc.so.6] 517 samples, 23.9%</title><rect x="908.09" y="1169" width="281.41" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="911.09" y="1181">clone3</text>
+</g>
+<g><title>start_thread [libc.so.6] 517 samples, 23.9%</title><rect x="908.09" y="1152" width="281.41" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="911.09" y="1164">start_thread</text>
+</g>
+<g><title>[unknown] [libstdc++.so.6.0.33] 517 samples, 23.9%</title><rect x="908.09" y="1135" width="281.41" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="911.09" y="1147">[unknown]</text>
+</g>
+<g><title>chdr_ctrl_endpoint_impl::recv_worker() [libuhd.so.4.11.0] 517 samples, 23.9%</title><rect x="908.09" y="1118" width="281.41" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="911.09" y="1130">chdr_ctrl_endpoint_impl::recv_worker()</text>
+</g>
+<g><title>std::atomic&lt;…&gt;::operator bool() const [inlined] 7 samples, 0.3%</title><rect x="908.09" y="1101" width="3.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__atomic_base&lt;…&gt;::load() const [inlined] 7 samples, 0.3%</title><rect x="908.09" y="1084" width="3.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_lock&lt;…&gt;::unique_lock() [inlined] 19 samples, 0.9%</title><rect x="911.90" y="1101" width="9.86" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_lock&lt;…&gt;::lock() [inlined] 19 samples, 0.9%</title><rect x="911.90" y="1084" width="9.86" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::mutex::lock() [inlined] 19 samples, 0.9%</title><rect x="911.90" y="1067" width="9.86" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>chdr_ctrl_endpoint_impl::recv_worker() [libuhd.so.4.11.0] 19 samples, 0.9%</title><rect x="911.90" y="1050" width="9.86" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>___pthread_mutex_lock [inlined] 18 samples, 0.8%</title><rect x="911.90" y="1033" width="9.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>asm_exc_page_fault [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="911.90" y="1016" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>exc_page_fault [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="911.90" y="999" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_user_addr_fault [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="911.90" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_mm_fault [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="911.90" y="965" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_swap_page [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="911.90" y="948" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>lll_mutex_lock_optimized [inlined] 1 samples, 0.0%</title><rect x="912.45" y="1016" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>pthread_mutex_lock@plt [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="921.72" y="1033" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::operator bool() const [inlined] 1 samples, 0.0%</title><rect x="922.26" y="1101" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::unique_ptr&lt;…&gt;::get() const [inlined] 1 samples, 0.0%</title><rect x="922.26" y="1084" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::__uniq_ptr_impl&lt;…&gt;::_M_ptr() const [inlined] 1 samples, 0.0%</title><rect x="922.26" y="1067" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_ctrl_xport::get_recv_buff() [libuhd.so.4.11.0] 189 samples, 8.7%</title><rect x="922.81" y="1101" width="102.56" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="925.81" y="1113">uhd::rfnoc::ch…</text>
+</g>
+<g><title>std::lock_guard&lt;…&gt;::lock_guard() [inlined] 5 samples, 0.2%</title><rect x="922.81" y="1084" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::mutex::lock() [inlined] 5 samples, 0.2%</title><rect x="922.81" y="1067" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_ctrl_xport::get_recv_buff() [libuhd.so.4.11.0] 5 samples, 0.2%</title><rect x="922.81" y="1050" width="2.23" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>___pthread_mutex_lock [inlined] 5 samples, 0.2%</title><rect x="922.81" y="1033" width="2.23" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>lll_mutex_lock_optimized [inlined] 3 samples, 0.1%</title><rect x="922.81" y="1016" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::lock_guard&lt;…&gt;::~lock_guard() [inlined] 9 samples, 0.4%</title><rect x="925.54" y="1084" width="4.41" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>std::mutex::unlock() [inlined] 9 samples, 0.4%</title><rect x="925.54" y="1067" width="4.41" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>uhd::rfnoc::chdr_ctrl_xport::get_recv_buff() [libuhd.so.4.11.0] 9 samples, 0.4%</title><rect x="925.54" y="1050" width="4.41" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>___pthread_mutex_unlock [inlined] 7 samples, 0.3%</title><rect x="925.54" y="1033" width="3.32" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__GI___pthread_mutex_unlock_usercnt [inlined] 3 samples, 0.1%</title><rect x="925.54" y="1016" width="1.14" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>lll_mutex_unlock_optimized [inlined] 1 samples, 0.0%</title><rect x="925.54" y="999" width="0.30" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>pthread_mutex_unlock@plt [libuhd.so.4.11.0] 1 samples, 0.0%</title><rect x="929.35" y="1033" width="0.30" height="16" rx="2" fill="var(--s2)"/>
+</g>
+<g><title>virtual thunk to uhd::transport::inline_recv_io::get_recv_buff() [libuhd.so.4.11.0] 174 samples, 8.0%</title><rect x="930.44" y="1084" width="94.38" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="933.44" y="1096">virtual thunk…</text>
+</g>
+<g><title>uhd::transport::inline_io_service::recv() [libuhd.so.4.11.0] 163 samples, 7.5%</title><rect x="930.44" y="1067" width="88.38" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="933.44" y="1079">uhd::transpo…</text>
+</g>
+<g><title>uhd::transport::inline_recv_mux::recv() [libuhd.so.4.11.0] 155 samples, 7.2%</title><rect x="930.44" y="1050" width="84.02" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="933.44" y="1062">uhd::transp…</text>
+</g>
+<g><title>uhd::transport::recv_link_base&lt;…&gt;::get_recv_buff() [libuhd.so.4.11.0] 136 samples, 6.3%</title><rect x="930.44" y="1033" width="73.66" height="16" rx="2" fill="var(--s2)"/>
+<text class="f" x="933.44" y="1045">uhd::tran…</text>
+</g>
+<g><title>__GI___poll [inlined] 43 samples, 2.0%</title><rect x="930.44" y="1016" width="22.95" height="16" rx="2" fill="var(--s6)"/>
+</g>
+<g><title>__GI___pthread_disable_asynccancel [libc.so.6] 3 samples, 0.1%</title><rect x="930.44" y="999" width="1.14" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__GI___pthread_enable_asynccancel [libc.so.6] 2 samples, 0.1%</title><rect x="932.08" y="999" width="0.59" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>asm_sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="999" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="965" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="948" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="931" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action_common.constprop.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>vmbus_on_event [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="880" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hvs_channel_cb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="863" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="846" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="829" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="812" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="933.17" y="795" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 33 samples, 1.5%</title><rect x="933.72" y="999" width="17.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 33 samples, 1.5%</title><rect x="933.72" y="982" width="17.49" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__x64_sys_poll [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="933.72" y="965" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="935.35" y="965" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 27 samples, 1.2%</title><rect x="936.99" y="965" width="14.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__x64_sys_poll [[kernel.kallsyms]] 25 samples, 1.2%</title><rect x="936.99" y="948" width="13.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_sys_poll [[kernel.kallsyms]] 24 samples, 1.1%</title><rect x="936.99" y="931" width="12.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="936.99" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fget_light [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="936.99" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_copy_from_user [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="937.53" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>check_stack_object [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="938.08" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_poll [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="938.62" y="914" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>datagram_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="938.62" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_poll [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="939.17" y="897" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>datagram_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="939.17" y="880" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_poll [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="941.35" y="914" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_poll [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="950.07" y="931" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>poll_select_set_timeout [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="950.62" y="948" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__libc_recv [libc.so.6] 91 samples, 4.2%</title><rect x="953.89" y="1016" width="49.12" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="956.89" y="1028">__lib…</text>
+</g>
+<g><title>__libc_recv [libc.so.6] 89 samples, 4.1%</title><rect x="953.89" y="999" width="48.03" height="16" rx="2" fill="var(--s3)"/>
+<text class="f" x="956.89" y="1011">__lib…</text>
+</g>
+<g><title>__GI___pthread_disable_asynccancel [libc.so.6] 7 samples, 0.3%</title><rect x="953.89" y="982" width="3.32" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__GI___pthread_enable_asynccancel [libc.so.6] 4 samples, 0.2%</title><rect x="957.71" y="982" width="1.68" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 67 samples, 3.1%</title><rect x="959.89" y="982" width="36.03" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="962.89" y="994">ent…</text>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 67 samples, 3.1%</title><rect x="959.89" y="965" width="36.03" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="962.89" y="977">do_…</text>
+</g>
+<g><title>__x64_sys_recvfrom [[kernel.kallsyms]] 7 samples, 0.3%</title><rect x="959.89" y="948" width="3.32" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>asm_sysvec_hyperv_callback [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="931" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sysvec_hyperv_callback [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="914" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>irq_exit_rcu [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="897" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__irq_exit_rcu [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="880" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="863" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="846" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action_common.constprop.0 [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="829" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>vmbus_on_event [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="812" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hvs_channel_cb [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="795" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="778" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="761" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="744" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="959.89" y="727" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="963.71" y="948" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 57 samples, 2.6%</title><rect x="964.80" y="948" width="30.58" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__x64_sys_recvfrom [[kernel.kallsyms]] 54 samples, 2.5%</title><rect x="964.80" y="931" width="28.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__sys_recvfrom [[kernel.kallsyms]] 49 samples, 2.3%</title><rect x="964.80" y="914" width="26.22" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="964.80" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_recvmsg [[kernel.kallsyms]] 26 samples, 1.2%</title><rect x="965.34" y="897" width="13.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>inet_recvmsg [[kernel.kallsyms]] 15 samples, 0.7%</title><rect x="965.34" y="880" width="7.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__skb_recv_udp [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="965.34" y="863" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>udp_recvmsg [[kernel.kallsyms]] 11 samples, 0.5%</title><rect x="966.43" y="863" width="5.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__skb_recv_udp [[kernel.kallsyms]] 10 samples, 0.5%</title><rect x="966.43" y="846" width="4.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock_bh [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="966.43" y="829" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>in_lock_functions [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="966.43" y="812" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="966.98" y="812" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_bh [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="970.79" y="829" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__raw_callee_save___pv_queued_spin_unlock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="970.79" y="812" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>preempt_count_add [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="971.34" y="829" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>security_socket_recvmsg [[kernel.kallsyms]] 11 samples, 0.5%</title><rect x="973.52" y="880" width="5.50" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>selinux_socket_recvmsg [[kernel.kallsyms]] 10 samples, 0.5%</title><rect x="973.52" y="863" width="4.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sockfd_lookup_light [[kernel.kallsyms]] 20 samples, 0.9%</title><rect x="979.52" y="897" width="10.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fdget [[kernel.kallsyms]] 20 samples, 0.9%</title><rect x="979.52" y="880" width="10.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__fget_light [[kernel.kallsyms]] 20 samples, 0.9%</title><rect x="979.52" y="863" width="10.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>fput [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="991.52" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>import_single_range [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="992.06" y="914" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sockfd_lookup_light [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="993.70" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>void std::this_thread::sleep_for&lt;…&gt;() [inlined] 289 samples, 13.4%</title><rect x="1025.87" y="1101" width="157.09" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="1028.87" y="1113">void std::this_thread::…</text>
+</g>
+<g><title>__GI___nanosleep [inlined] 287 samples, 13.3%</title><rect x="1025.87" y="1084" width="156.00" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="1028.87" y="1096">__GI___nanosleep</text>
+</g>
+<g><title>__GI___clock_nanosleep [inlined] 272 samples, 12.6%</title><rect x="1025.87" y="1067" width="147.82" height="16" rx="2" fill="var(--s6)"/>
+<text class="f" x="1028.87" y="1079">__GI___clock_nanosleep</text>
+</g>
+<g><title>__GI___pthread_disable_asynccancel [libc.so.6] 26 samples, 1.2%</title><rect x="1025.87" y="1050" width="13.68" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>__GI___pthread_enable_asynccancel [libc.so.6] 2 samples, 0.1%</title><rect x="1040.05" y="1050" width="0.59" height="16" rx="2" fill="var(--s3)"/>
+</g>
+<g><title>entry_SYSCALL_64_after_hwframe [[kernel.kallsyms]] 205 samples, 9.5%</title><rect x="1041.14" y="1050" width="111.28" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1044.14" y="1062">entry_SYSCALL_6…</text>
+</g>
+<g><title>do_syscall_64 [[kernel.kallsyms]] 185 samples, 8.5%</title><rect x="1041.14" y="1033" width="100.38" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1044.14" y="1045">do_syscall_64</text>
+</g>
+<g><title>syscall_enter_from_user_mode [[kernel.kallsyms]] 9 samples, 0.4%</title><rect x="1041.14" y="1016" width="4.41" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_exit_to_user_mode [[kernel.kallsyms]] 62 samples, 2.9%</title><rect x="1046.04" y="1016" width="33.31" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1049.04" y="1028">sys…</text>
+</g>
+<g><title>blkcg_maybe_throttle_current [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1046.04" y="999" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>exit_to_user_mode_prepare [[kernel.kallsyms]] 57 samples, 2.6%</title><rect x="1046.59" y="999" width="30.58" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__get_user_8 [[kernel.kallsyms]] 32 samples, 1.5%</title><rect x="1046.59" y="982" width="16.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__put_user_8 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1064.04" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__rseq_handle_notify_resume [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="1064.58" y="982" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>blkcg_maybe_throttle_current [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1068.95" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>mem_cgroup_handle_over_high [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1069.49" y="982" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>mem_cgroup_handle_over_high [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1077.67" y="999" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 108 samples, 5.0%</title><rect x="1079.85" y="1016" width="58.39" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1082.85" y="1028">x64_sys…</text>
+</g>
+<g><title>__x64_sys_clock_nanosleep [[kernel.kallsyms]] 98 samples, 4.5%</title><rect x="1079.85" y="999" width="52.94" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1082.85" y="1011">__x64_…</text>
+</g>
+<g><title>common_nsleep [[kernel.kallsyms]] 82 samples, 3.8%</title><rect x="1079.85" y="982" width="44.21" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1082.85" y="994">commo…</text>
+</g>
+<g><title>hrtimer_nanosleep [[kernel.kallsyms]] 80 samples, 3.7%</title><rect x="1079.85" y="965" width="43.12" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1082.85" y="977">hrti…</text>
+</g>
+<g><title>__hrtimer_init [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="1079.85" y="948" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>do_nanosleep [[kernel.kallsyms]] 70 samples, 3.2%</title><rect x="1082.58" y="948" width="37.67" height="16" rx="2" fill="var(--s1)"/>
+<text class="f" x="1085.58" y="960">do_n…</text>
+</g>
+<g><title>hrtimer_start_range_ns [[kernel.kallsyms]] 23 samples, 1.1%</title><rect x="1082.58" y="931" width="12.04" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_lock_irqsave [[kernel.kallsyms]] 2 samples, 0.1%</title><rect x="1082.58" y="914" width="0.59" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 21 samples, 1.0%</title><rect x="1083.67" y="914" width="10.95" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>schedule [[kernel.kallsyms]] 39 samples, 1.8%</title><rect x="1095.12" y="931" width="20.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__schedule [[kernel.kallsyms]] 36 samples, 1.7%</title><rect x="1095.12" y="914" width="19.13" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>finish_task_switch.isra.0 [[kernel.kallsyms]] 29 samples, 1.3%</title><rect x="1095.12" y="897" width="15.31" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>asm_sysvec_hyperv_callback [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="1095.12" y="880" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sysvec_hyperv_callback [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="1095.12" y="863" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>irq_exit_rcu [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="1095.12" y="846" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__irq_exit_rcu [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="1095.12" y="829" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 4 samples, 0.2%</title><rect x="1095.12" y="812" width="1.68" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="795" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action_common.constprop.0 [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="778" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>vmbus_on_event [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="761" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hvs_channel_cb [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="744" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="727" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="710" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="693" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1095.12" y="676" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>get_timespec64 [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="1124.57" y="982" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_copy_from_user [[kernel.kallsyms]] 5 samples, 0.2%</title><rect x="1124.57" y="965" width="2.23" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hrtimer_nanosleep [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1127.29" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>common_nsleep [[kernel.kallsyms]] 8 samples, 0.4%</title><rect x="1133.29" y="999" width="3.86" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>asm_sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="965" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="948" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="931" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action_common.constprop.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="880" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>vmbus_on_event [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="863" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hvs_channel_cb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="846" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="829" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="812" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="795" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1133.29" y="778" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>get_timespec64 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1137.65" y="999" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>syscall_exit_to_user_mode [[kernel.kallsyms]] 3 samples, 0.1%</title><rect x="1142.01" y="1033" width="1.14" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>x64_sys_call [[kernel.kallsyms]] 17 samples, 0.8%</title><rect x="1143.65" y="1033" width="8.77" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>asm_sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="1067" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sysvec_hyperv_callback [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="1050" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="1033" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__irq_exit_rcu [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="1016" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>handle_softirqs [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="999" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="982" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>tasklet_action_common.constprop.0 [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="965" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>vmbus_on_event [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="948" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>hvs_channel_cb [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="931" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>sock_def_readable [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="914" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_sync_key [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="897" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>__wake_up_common_lock [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="880" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<g><title>_raw_spin_unlock_irqrestore [[kernel.kallsyms]] 1 samples, 0.0%</title><rect x="1174.19" y="863" width="0.30" height="16" rx="2" fill="var(--s1)"/>
+</g>
+<rect x="10" y="1235" width="10" height="10" rx="2" fill="var(--s5)"/>
+<text x="25" y="1244">thread</text>
+<rect x="86.0" y="1235" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="101.0" y="1244">kernel</text>
+<rect x="162.0" y="1235" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="177.0" y="1244">libuhd</text>
+<rect x="238.0" y="1235" width="10" height="10" rx="2" fill="var(--s3)"/>
+<text x="253.0" y="1244">C/C++ runtime</text>
+<rect x="359.5" y="1235" width="10" height="10" rx="2" fill="var(--s4)"/>
+<text x="374.5" y="1244">benchmark_rate</text>
+<rect x="487.5" y="1235" width="10" height="10" rx="2" fill="var(--s6)"/>
+<text x="502.5" y="1244">other</text>
+</svg>

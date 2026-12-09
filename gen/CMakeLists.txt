@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(chdr_gen CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)  # keep symbols for perf in week 5
+endif()
+find_package(UHD 4.11 REQUIRED)
+add_executable(chdr_gen chdr_gen.cpp)
+target_include_directories(chdr_gen PRIVATE ${UHD_INCLUDE_DIRS})
+target_link_libraries(chdr_gen PRIVATE ${UHD_LIBRARIES})
+target_compile_options(chdr_gen PRIVATE -Wall -Wextra -O2)
+install(TARGETS chdr_gen DESTINATION bin)

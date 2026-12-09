@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 364" width="720" height="364" role="img" aria-label="Where the simulator's time goes per packet at 30.72 Msps requested">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .sub { font-size: 12px; }
+  .tick { font-variant-numeric: tabular-nums; }
+  .lbl { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .ref { stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+</style>
+<rect width="720" height="364" fill="var(--surface)"/>
+<text class="title" x="64" y="24">Where the simulator's time goes per packet at 30.72 Msps requested</text>
+<text class="sub" x="64" y="42">Mean wall time per packet in the simulator's send loop (us), stage timers added to chdr_stream.py</text>
+<line class="grid" x1="200.0" x2="200.0" y1="86" y2="234"/>
+<text class="tick" x="200.0" y="252" text-anchor="middle">0</text>
+<line class="grid" x1="296.0" x2="296.0" y1="86" y2="234"/>
+<text class="tick" x="296.0" y="252" text-anchor="middle">10</text>
+<line class="grid" x1="392.0" x2="392.0" y1="86" y2="234"/>
+<text class="tick" x="392.0" y="252" text-anchor="middle">20</text>
+<line class="grid" x1="488.0" x2="488.0" y1="86" y2="234"/>
+<text class="tick" x="488.0" y="252" text-anchor="middle">30</text>
+<line class="grid" x1="584.0" x2="584.0" y1="86" y2="234"/>
+<text class="tick" x="584.0" y="252" text-anchor="middle">40</text>
+<line class="grid" x1="680.0" x2="680.0" y1="86" y2="234"/>
+<text class="tick" x="680.0" y="252" text-anchor="middle">50</text>
+<text x="440.0" y="272" text-anchor="middle">Microseconds per packet</text>
+<text class="lbl" x="190" y="116.0" text-anchor="end">Stock simulator</text>
+<text x="190" y="132.0" text-anchor="end">43.5 us/pkt</text>
+<g><title>Stock simulator (queue hand-off): send / hand-off 31.9 us/pkt</title><rect x="200.0" y="96" width="304.7" height="44" rx="0" fill="var(--s1)"/></g>
+<text x="352.4" y="122.0" text-anchor="middle" style="fill:#ffffff">31.9</text>
+<g><title>Stock simulator (queue hand-off): serialize 6.8 us/pkt</title><rect x="506.7" y="96" width="62.8" height="44" rx="0" fill="var(--s2)"/></g>
+<text x="538.1" y="122.0" text-anchor="middle" style="fill:#ffffff">6.8</text>
+<g><title>Stock simulator (queue hand-off): flow-control wait 2.8 us/pkt</title><rect x="571.5" y="96" width="24.4" height="44" rx="0" fill="var(--s3)"/></g>
+<g><title>Stock simulator (queue hand-off): build packet 0.9 us/pkt</title><rect x="597.9" y="96" width="7.1" height="44" rx="0" fill="var(--s4)"/></g>
+<g><title>Stock simulator (queue hand-off): fill payload 0.9 us/pkt</title><rect x="607.0" y="96" width="7.1" height="44" rx="0" fill="var(--s5)"/></g>
+<g><title>Stock simulator (queue hand-off): pacing sleep 0.2 us/pkt</title><rect x="616.2" y="96" width="1.9" height="44" rx="4" fill="var(--s6)"/></g>
+<text class="lbl" x="190" y="200.0" text-anchor="end">Direct send</text>
+<text x="190" y="216.0" text-anchor="end">33.9 us/pkt</text>
+<g><title>Direct send (patched): send / hand-off 12.4 us/pkt</title><rect x="200.0" y="180" width="117.0" height="44" rx="0" fill="var(--s1)"/></g>
+<text x="258.5" y="206.0" text-anchor="middle" style="fill:#ffffff">12.4</text>
+<g><title>Direct send (patched): serialize 7.2 us/pkt</title><rect x="319.0" y="180" width="67.6" height="44" rx="0" fill="var(--s2)"/></g>
+<text x="352.8" y="206.0" text-anchor="middle" style="fill:#ffffff">7.2</text>
+<g><title>Direct send (patched): flow-control wait 10.1 us/pkt</title><rect x="388.6" y="180" width="95.4" height="44" rx="0" fill="var(--s3)"/></g>
+<text x="436.4" y="206.0" text-anchor="middle" style="fill:#ffffff">10.1</text>
+<g><title>Direct send (patched): build packet 2.1 us/pkt</title><rect x="486.1" y="180" width="18.2" height="44" rx="0" fill="var(--s4)"/></g>
+<g><title>Direct send (patched): fill payload 1.6 us/pkt</title><rect x="506.2" y="180" width="13.4" height="44" rx="0" fill="var(--s5)"/></g>
+<g><title>Direct send (patched): pacing sleep 0.4 us/pkt</title><rect x="521.6" y="180" width="3.8" height="44" rx="4" fill="var(--s6)"/></g>
+<rect x="200" y="315" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="216" y="324">send / hand-off</text>
+<rect x="336.0" y="315" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="352.0" y="324">serialize</text>
+<rect x="431.2" y="315" width="10" height="10" rx="2" fill="var(--s3)"/>
+<text x="447.2" y="324">flow-control wait</text>
+<rect x="580.8" y="315" width="10" height="10" rx="2" fill="var(--s4)"/>
+<text x="596.8" y="324">build packet</text>
+<rect x="200" y="335" width="10" height="10" rx="2" fill="var(--s5)"/>
+<text x="216" y="344">fill payload</text>
+<rect x="315.6" y="335" width="10" height="10" rx="2" fill="var(--s6)"/>
+<text x="331.6" y="344">pacing sleep</text>
+</svg>

@@ -1,0 +1,5 @@
+send_path,rate,recv_frame_size,num_recv_frames,recv_buff_size,repeat,rx_cpu,rx_samples,rx_dropped,rx_overruns,rx_seq_errors,rx_timeouts,payload_bytes,fc_window_bytes,sim_packet_us,sim_fill_us,sim_serialize_us,sim_sleep_us,sim_fc_wait_us,sim_send_us,achieved_sps,achieved_ratio,sock_buff_warn,error,cpu_sim_pct,cpu_sim_top_thread_pct,cpu_bench_pct,cpu_bench_top_thread_pct,core_max_pct,cores_busy_sum_pct
+queue,8000000.0,,,,0,fc32,47880518,0,0,0,0,1484,2500000,1.1,1.1,6.8,28.6,3.6,5.0,7980086,0.998,False,False,87.4,87.2,16.4,9.6,62.8,111.9
+queue,20000000.0,,,,0,fc32,51436924,0,0,0,0,1484,2500000,0.9,0.9,6.7,0.2,2.7,31.6,8572821,0.429,False,False,88.0,87.8,16.9,10.2,57.1,101.9
+direct,8000000.0,,,,0,fc32,47886083,0,0,0,0,1484,2500000,2.2,1.6,7.3,18.8,4.3,11.7,7981014,0.998,False,False,64.6,64.5,16.7,9.8,43.1,76.3
+direct,20000000.0,,,,0,fc32,64836331,0,0,0,0,1484,2500000,2.1,1.6,7.3,0.4,10.1,12.4,10806055,0.54,False,False,88.1,87.9,20.1,13.1,63.7,105.5

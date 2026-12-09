@@ -1,0 +1,418 @@
+diff --git a/mpm/python/usrp_mpm/periph_manager/sim.py b/mpm/python/usrp_mpm/periph_manager/sim.py
+index be777ab..c26cfef 100644
+--- a/mpm/python/usrp_mpm/periph_manager/sim.py
++++ b/mpm/python/usrp_mpm/periph_manager/sim.py
+@@ -18,6 +18,25 @@ from usrp_mpm.simulator.chdr_endpoint import ChdrEndpoint
+ from usrp_mpm.simulator.config import Config
+ from usrp_mpm.simulator.sim_dboard import registry as dboards
+ from usrp_mpm.xports import XportMgrUDP
++import usrp_mpm.periph_manager.base as _periph_base
++
++
++class SimFpgaManager:
++    """Stand-in for sys_utils.sysfs_fpga_manager.FpgaManager.
++
++    PeriphManagerBase.__init__ always creates an FpgaManager, which looks for
++    a Linux fpga_manager device in sysfs. A desktop has none, so in UHD
++    4.11.0.0 the simulator crashes with IndexError at startup. The simulated
++    FPGA is always ready.
++    """
++
++    def get_state(self):
++        return "operating"
++
++
++# A sim build only ever loads this periph manager, so swapping the class
++# here affects nothing else.
++_periph_base.FpgaManager = SimFpgaManager
+ 
+ CLOCK_SOURCE_INTERNAL = "internal"
+ 
+@@ -213,8 +232,13 @@ class sim(PeriphManagerBase):
+     def get_proto_ver(self):
+         """
+         Return RFNoC protocol version
++
++        Patched from 0x100: the UHD 4.11 host speaks RFNoC 2.0 (RFNOC_PROTO_VER
++        = 0x0200) and refuses a device reporting 1.x. The simulator builds its
++        packets with the host's own uhd.chdr bindings, so it already uses the
++        2.0 format.
+         """
+-        return 0x100
++        return 0x200
+ 
+     @no_claim
+     def get_chdr_width(self):
+diff --git a/mpm/python/usrp_mpm/simulator/chdr_endpoint.py b/mpm/python/usrp_mpm/simulator/chdr_endpoint.py
+index 8a5583c..02e54de 100644
+--- a/mpm/python/usrp_mpm/simulator/chdr_endpoint.py
++++ b/mpm/python/usrp_mpm/simulator/chdr_endpoint.py
+@@ -8,6 +8,7 @@ packet dispatch, and acts as an interface between these and the RFNoC
+ Graph.
+ """
+ 
++import os
+ import queue
+ import select
+ import socket
+@@ -63,8 +64,19 @@ class SendWrapper:
+         self.send_data(bytes(data), addr)
+         return len(data)
+ 
++    # Experiment switch (groundstation project): GS_SIM_DIRECT_SEND=1 makes the
++    # caller send on the endpoint's socket itself instead of handing every
++    # packet to the socket thread via queue + socketpair wake-up. Same socket,
++    # so UHD still sees datagrams from port 49153.
++    direct = os.environ.get("GS_SIM_DIRECT_SEND") == "1"
++    sock = None  # set by ChdrEndpoint.socket_worker once bound
++
+     def send_data(self, data, addr):
+         """Queue data to be sent to addr"""
++        if self.direct and self.sock is not None:
++            sent = self.sock.sendto(data, addr)
++            assert sent == len(data), "Didn't send whole packet."
++            return
+         self.queue.put((data, addr))
+ 
+ 
+@@ -140,7 +152,16 @@ class ChdrEndpoint:
+         """
+         self.log.info("Starting ChdrEndpoint Thread")
+         main_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
++        # Groundstation project: let the C++ data plane (chdr_gen) bind the
++        # same port; its socket is connect()ed to UHD's data socket, so the
++        # kernel routes that socket's STRS to it and everything else here.
++        main_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++        main_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+         main_sock.bind(("0.0.0.0", 49153))
++        self.send_wrapper.sock = main_sock
++        self.log.info(
++            "Data send path: {}".format("direct sendto" if self.send_wrapper.direct else "queue + socket thread")
++        )
+ 
+         while True:
+             # This allows us to block on multiple sockets at the same time
+diff --git a/mpm/python/usrp_mpm/simulator/chdr_stream.py b/mpm/python/usrp_mpm/simulator/chdr_stream.py
+index 5a3f77a..997e45b 100644
+--- a/mpm/python/usrp_mpm/simulator/chdr_stream.py
++++ b/mpm/python/usrp_mpm/simulator/chdr_stream.py
+@@ -207,46 +207,100 @@ class ChdrOutputStream:
+         header.pkt_type = PacketType.DATA_NO_TS
+ 
+         is_continuous = self.stream_spec.is_continuous
+-        num_samps_left = None
++        # Patched: with UHD 4.11 the value written to REG_RX_MAX_WORDS_PER_PKT
++        # (stored as packet_samples) is 4x the streamer's samples per packet,
++        # i.e. the payload size in BYTES for SC16 (observed: 1484 vs spp 371).
++        # Filling packet_samples bytes is therefore correct, but the pacing
++        # used packet_samples / sample_rate as if it were samples, so the
++        # stream ran at exactly 1/4 of the requested rate. Count in bytes and
++        # pace by bytes / 4 samples.
++        bytes_per_sample = 4  # SC16: 16-bit I + 16-bit Q
++        num_bytes_left = None
+         if not is_continuous:
+             # TODO: Put sample format/width in the stream spec
+-            num_samps_left = self.stream_spec.total_samples * 4  # SC16 is 4 bytes per sample
++            num_bytes_left = self.stream_spec.total_samples * bytes_per_sample
+ 
+         timestamp = self.stream_spec.init_timestamp if self.stream_spec.is_timed else None
+ 
+-        while is_continuous or num_samps_left > 0:
++        # Instrumentation (groundstation project): wall time per stage of the
++        # packet loop, logged when the stream stops. perf_counter() costs well
++        # under 1 us, negligible next to a ~10-50 us iteration.
++        clock = time.perf_counter
++        stage = dict.fromkeys(("packet", "fill", "serialize", "sleep", "fc_wait", "send"), 0.0)
++        loop_t0 = clock()
++
++        while is_continuous or num_bytes_left > 0:
+             if self.stop:
+                 self.log.info("Stream Worker Stopped")
+                 break
++            t0 = clock()
+             header.seq_num = self.data_seq_num
+             # When seq_num gets to 65535 (Max Unsigned 16 bit integer)
+             # It wraps back around to 0
+             self.data_seq_num = int(self.data_seq_num + 1) & 0xFFFF
+             packet = ChdrPacket(self.chdr_w, header, bytes(0), timestamp)
+-            packet_samples = self.stream_spec.packet_samples
+-            if num_samps_left is not None:
+-                packet_samples = min(packet_samples, num_samps_left)
+-                num_samps_left -= packet_samples
+-            packet = self.sample_source.fill_packet(packet, packet_samples)
++            packet_bytes = self.stream_spec.packet_samples
++            if num_bytes_left is not None:
++                packet_bytes = min(packet_bytes, num_bytes_left)
++                num_bytes_left -= packet_bytes
++            t1 = clock()
++            packet = self.sample_source.fill_packet(packet, packet_bytes)
+             if packet is None:
+                 break
++            t2 = clock()
+             send_data = bytes(packet.serialize())  # Serialize before waiting
++            t3 = clock()
+ 
+             delay = next_send - time.time()
+             if delay > 0:
+                 time.sleep(delay)
+-            next_send = next_send + self.stream_spec.seconds_per_packet()
++            # Pace by the samples actually sent (the last packet of a finite
++            # burst may be short).
++            next_send = next_send + (packet_bytes / bytes_per_sample) / self.stream_spec.sample_rate
++            t4 = clock()
+ 
+             timestamp = None
+ 
++            # Patched: apply every STRS update that has arrived, not only when
++            # the window is full. STRS transfer counts are cumulative, so the
++            # newest one is all that matters (see queue_packet below).
++            while True:
++                try:
++                    self._update_recv(self.strs_queue.get_nowait().get_payload_strs())
++                except queue.Empty:
++                    break
+             # Check Flow Control to assert there is space downstream
+             while not self._can_fit_packet(len(send_data)):
+                 strs_update = self.strs_queue.get()
+                 strs_payload = strs_update.get_payload_strs()
+                 self._update_recv(strs_payload)
++            t5 = clock()
+ 
+             self.send_wrapper.send_data(send_data, self.stream_spec.addr)
+             self.xfer.count_packet(len(send_data))
++            # MPM runs under gevent.monkey.patch_all(): these "threads" are
++            # greenlets sharing one OS thread. With direct sends nothing in this
++            # loop blocks, so yield to the hub regularly or the socket greenlet
++            # (control, flow-control status) never runs.
++            if getattr(self.send_wrapper, "direct", False) and self.xfer.num_packets % 8 == 0:
++                time.sleep(0)
++            t6 = clock()
++            stage["packet"] += t1 - t0
++            stage["fill"] += t2 - t1
++            stage["serialize"] += t3 - t2
++            stage["sleep"] += t4 - t3
++            stage["fc_wait"] += t5 - t4
++            stage["send"] += t6 - t5
++
++        loop_wall = clock() - loop_t0
++        n = max(1, self.xfer.num_packets)
++        self.log.info(
++            "Stage times: "
++            + ", ".join(
++                f"{k} {v / loop_wall * 100:.1f}% ({v / n * 1e6:.1f} us/pkt)" for k, v in stage.items()
++            )
++            + f" | {n} packets in {loop_wall:.2f} s"
++        )
+ 
+         self.log.info("Stream Worker Done")
+         finish_time = time.time()
+@@ -262,8 +316,23 @@ class ChdrOutputStream:
+         self.stop = True
+ 
+     def queue_packet(self, packet):
+-        """Place an incoming STRS packet in the Queue"""
+-        self.strs_queue.put_nowait(packet)
++        """Place an incoming STRS packet in the Queue
++
++        Patched: the queue holds 100 entries and was only drained when the
++        send window was full. With a large window (UHD's default 2.5 MB recv
++        buffer = ~1700 packets) more than 100 STRS arrive before that, and
++        put_nowait() raised queue.Full in the socket thread, killing it: no
++        more flow-control credit ever arrived and the stream stalled after
++        ~1 MB. STRS counts are cumulative, so dropping the oldest is safe.
++        """
++        try:
++            self.strs_queue.put_nowait(packet)
++        except queue.Full:
++            try:
++                self.strs_queue.get_nowait()
++            except queue.Empty:
++                pass
++            self.strs_queue.put_nowait(packet)
+ 
+     def _can_fit_packet(self, length):
+         """Can the downstream buffer fit a packet of length right now"""
+@@ -282,3 +351,61 @@ class ChdrOutputStream:
+         ), "Flow Control Error: STRS Status is {}".format(strs_payload.status)
+         self.recv.num_packets = strs_payload.xfer_count_pkts
+         self.recv.num_bytes = strs_payload.xfer_count_bytes
++
++
++class ExternalOutputStream:
++    """Groundstation project: hand an RX data stream to the C++ generator.
++
++    Enabled with GS_SIM_DATA_PLANE=cpp. Instead of a Python thread building
++    and sending CHDR data packets, launch `chdr_gen` (gen/chdr_gen.cpp) with
++    this stream's parameters. It binds the simulator's port with SO_REUSEPORT
++    and connect()s to UHD's data socket, so it also receives UHD's STRS
++    flow-control replies directly. Control/management stays in Python.
++    """
++
++    def __init__(self, log, stream_spec, sample_source, epid):
++        import os
++        import subprocess
++
++        self.log = log
++        exe = os.environ.get("GS_CHDR_GEN", "chdr_gen")
++        host, port = stream_spec.addr
++        cmd = [
++            exe,
++            "--dst", f"{host}:{port}",
++            "--dst-epid", str(stream_spec.dst_epid),
++            "--payload-bytes", str(stream_spec.packet_samples),  # bytes, see ChdrOutputStream
++            "--rate", repr(float(stream_spec.sample_rate)),
++            "--cap-bytes", str(stream_spec.capacity_bytes),
++            "--cap-pkts", str(stream_spec.capacity_packets),
++            "--batch", os.environ.get("GS_GEN_BATCH", "1"),
++        ]
++        if not stream_spec.is_continuous:
++            cmd += ["--total-bytes", str(stream_spec.total_samples * 4)]
++        if stream_spec.is_timed:
++            cmd += ["--timestamp", str(stream_spec.init_timestamp)]
++        # A RecordingSource keeps its SC16 wire-order payload in .buf
++        buf = getattr(sample_source, "buf", None)
++        if buf:
++            path = f"/dev/shm/gs_chdr_src_{epid}.bin"
++            with open(path, "wb") as f:
++                f.write(buf)
++            cmd += ["--file", path]
++        stats = os.environ.get("GS_GEN_STATS")
++        if stats:
++            cmd += ["--stats-out", stats]
++        self.log.info("Data plane: launching {}".format(" ".join(cmd)))
++        self.proc = subprocess.Popen(cmd)
++
++    def finish(self):
++        """Stop the generator (SIGTERM makes it print its stats)."""
++        self.proc.terminate()
++        try:
++            self.proc.wait(timeout=5)
++        except Exception:
++            self.proc.kill()
++        self.log.info("Data plane: chdr_gen exited with {}".format(self.proc.returncode))
++
++    def queue_packet(self, packet):
++        """STRS normally goes straight to chdr_gen; any that reach Python
++        (e.g. before it connected) carry nothing it needs."""
+diff --git a/mpm/python/usrp_mpm/simulator/stream_endpoint_node.py b/mpm/python/usrp_mpm/simulator/stream_endpoint_node.py
+index 1889e9e..d33dcaa 100644
+--- a/mpm/python/usrp_mpm/simulator/stream_endpoint_node.py
++++ b/mpm/python/usrp_mpm/simulator/stream_endpoint_node.py
+@@ -21,7 +21,9 @@ from uhd.chdr import (
+     StrsStatus,
+ )
+ 
+-from .chdr_stream import ChdrInputStream, ChdrOutputStream
++import os
++
++from .chdr_stream import ChdrInputStream, ChdrOutputStream, ExternalOutputStream
+ from .rfnoc_common import RETURN_TO_SENDER, Node, NodeType, swap_src_dst, to_iter
+ from .stream_ep_regs import STRM_STATUS_FC_ENABLED, StreamEpRegs
+ 
+@@ -156,14 +158,31 @@ class StreamEndpointNode(Node):
+         swap_src_dst(packet, payload)
+         if payload.status != CtrlStatus.OKAY:
+             raise RuntimeError("Control Status not OK: {}".format(payload.status))
+-        if payload.op_code == CtrlOpCode.READ:
+-            payload.is_ack = True
+-            payload.set_data([regs.read(payload.address)])
+-        elif payload.op_code == CtrlOpCode.WRITE:
+-            payload.is_ack = True
+-            regs.write(payload.address, payload.get_data()[0])
++        # RFNoC 2.0 control rules (see host/lib/rfnoc/ctrlport_endpoint.cpp):
++        # - READ / BLOCK_READ responses carry exactly req_size data words.
++        #   READ with req_size > 1 is a burst read: every word from `address`.
++        #   BLOCK_READ advances the address by 4 bytes per word.
++        # - WRITE / BLOCK_WRITE / SLEEP responses carry no data words.
++        #   WRITE with several words is a burst write to one address;
++        #   BLOCK_WRITE advances the address by 4 bytes per word.
++        # num_data must always equal len(data) or serialisation asserts.
++        op_code = payload.op_code
++        if op_code in (CtrlOpCode.READ, CtrlOpCode.BLOCK_READ):
++            step = 4 if op_code == CtrlOpCode.BLOCK_READ else 0
++            num_words = max(1, payload.req_size)
++            data = [regs.read(payload.address + i * step) for i in range(num_words)]
++        elif op_code in (CtrlOpCode.WRITE, CtrlOpCode.BLOCK_WRITE):
++            step = 4 if op_code == CtrlOpCode.BLOCK_WRITE else 0
++            for i, word in enumerate(payload.get_data()):
++                regs.write(payload.address + i * step, word)
++            data = []
++        elif op_code == CtrlOpCode.SLEEP:
++            data = []
+         else:
+-            raise NotImplementedError("Unknown Control OpCode: {}".format(payload.op_code))
++            raise NotImplementedError("Unknown Control OpCode: {}".format(op_code))
++        payload.is_ack = True
++        payload.set_data(data)
++        payload.num_data = len(data)
+         packet.set_payload(payload)
+         return RETURN_TO_SENDER
+ 
+@@ -175,8 +194,11 @@ class StreamEndpointNode(Node):
+         header = packet.get_header()
+         if header.dst_epid in self.strs_handlers:
+             self.strs_handlers.pop(header.dst_epid)(packet)
+-        else:
++        elif self.output_stream is not None:
+             self.output_stream.queue_packet(packet)
++        # Patched: else a late STRS after the stream ended. It used to raise
++        # AttributeError and kill the socket thread (and with it all control
++        # traffic). Nothing to update, so drop it.
+ 
+     def _handle_strc_packet(self, packet, **kwargs):
+         self._handle_data_packet(packet, **kwargs)
+@@ -195,8 +217,17 @@ class StreamEndpointNode(Node):
+         payload = StrcPayload()
+         payload.src_epid = self.epid
+         payload.op_code = StrcOpCode.INIT
+-        payload.num_pkts = 10
+-        payload.num_bytes = 10 * 1024  # 10 KB
++        # Patched: STRC INIT tells the receiver how often to send STRS. Use the
++        # frequency UHD wrote to REG_OSTRM_FC_FREQ_* (1/32 of its receive
++        # buffer, as on real hardware) instead of a hard-coded 10 KB / 10 pkts.
++        # GS_SIM_STOCK_FC_FREQ=1 restores the old values for A/B runs.
++        fc_bytes = getattr(self.ep_regs, "fc_freq_bytes", 0)
++        fc_pkts = getattr(self.ep_regs, "fc_freq_pkts", 0)
++        if os.environ.get("GS_SIM_STOCK_FC_FREQ") == "1" or not (fc_bytes or fc_pkts):
++            fc_bytes, fc_pkts = 10 * 1024, 10
++        payload.num_pkts = fc_pkts
++        payload.num_bytes = fc_bytes
++        self.log.info(f"STRC INIT: STRS every {fc_bytes} bytes / {fc_pkts} packets")
+         packet = ChdrPacket(self.chdr_w, header, payload)
+         self.send_wrapper.send_packet(packet, addr)
+ 
+@@ -216,6 +247,12 @@ class StreamEndpointNode(Node):
+         stream_spec.capacity_packets = self.downstream_capacity[0]
+         stream_spec.capacity_bytes = self.downstream_capacity[1]
+         self.downstream_capacity = None
++        if os.environ.get("GS_SIM_DATA_PLANE") == "cpp":
++            # Groundstation project: data plane in C++ (gen/chdr_gen.cpp)
++            self.output_stream = ExternalOutputStream(
++                self.log, stream_spec, self.source_gen(), self.epid
++            )
++            return
+         self.output_stream = ChdrOutputStream(
+             self.log, self.chdr_w, self.source_gen(), stream_spec, self.send_wrapper
+         )
+diff --git a/mpm/python/usrp_mpm/simulator/stream_ep_regs.py b/mpm/python/usrp_mpm/simulator/stream_ep_regs.py
+index 8326e0c..83041de 100644
+--- a/mpm/python/usrp_mpm/simulator/stream_ep_regs.py
++++ b/mpm/python/usrp_mpm/simulator/stream_ep_regs.py
+@@ -140,7 +140,16 @@ class StreamEpRegs:
+             self.log.debug("Setting Dest EPID to {}".format(val))
+             self.set_dst_epid(val)
+         elif REG_OSTRM_FC_FREQ_BYTES_LO <= addr <= REG_OSTRM_FC_HEADROOM:
+-            pass  # TODO: implement these Flow Control parameters
++            # Patched: keep UHD's requested flow-control status frequency so
++            # send_strc() can pass it on (it used to be dropped here and a
++            # hard-coded 10 KB / 10 packets sent instead: ~7.5x more STRS
++            # than UHD asks for with a 2.5 MB receive buffer).
++            if addr == REG_OSTRM_FC_FREQ_BYTES_LO:
++                self.fc_freq_bytes = (getattr(self, "fc_freq_bytes", 0) & ~0xFFFFFFFF) | val
++            elif addr == REG_OSTRM_FC_FREQ_BYTES_HI:
++                self.fc_freq_bytes = (getattr(self, "fc_freq_bytes", 0) & 0xFFFFFFFF) | (val << 32)
++            elif addr == REG_OSTRM_FC_FREQ_PKTS:
++                self.fc_freq_pkts = val
+         elif addr == REG_ISTRM_CTRL_STATUS:
+             status = CtrlStatusWord.parse(val)
+             self.log.debug("Setting EPID Input Stream Ctrl Status: {}".format(status))

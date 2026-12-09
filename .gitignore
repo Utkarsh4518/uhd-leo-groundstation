@@ -1,0 +1,17 @@
+# Built / installed / third-party trees (recreated by scripts/setup_uhd.sh + build_*.sh)
+/uhd/
+/build/
+/prefix/
+
+# Downloaded recordings and generated IQ (scripts/get_recordings.sh, week2_file_decode.sh)
+/data/
+
+# Per-run logs (CSVs and plots in results/ are kept)
+/logs/
+/results/*/*/
+!/results/*/plots/
+
+# Local tooling
+/.claude/
+__pycache__/
+*.pyc

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Highest lossless rate by data plane">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .sub { font-size: 12px; }
+  .tick { font-variant-numeric: tabular-nums; }
+  .lbl { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .ref { stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+</style>
+<rect width="720" height="360" fill="var(--surface)"/>
+<text class="title" x="64" y="24">Highest lossless rate by data plane</text>
+<text class="sub" x="64" y="42">benchmark_rate RX against the emulated E320; 0 dropped samples, overruns and sequence errors</text>
+<line class="grid" x1="230.0" x2="230.0" y1="88" y2="314"/>
+<text class="tick" x="230.0" y="330" text-anchor="middle">0</text>
+<line class="grid" x1="337.5" x2="337.5" y1="88" y2="314"/>
+<text class="tick" x="337.5" y="330" text-anchor="middle">20</text>
+<line class="grid" x1="445.0" x2="445.0" y1="88" y2="314"/>
+<text class="tick" x="445.0" y="330" text-anchor="middle">40</text>
+<line class="grid" x1="552.5" x2="552.5" y1="88" y2="314"/>
+<text class="tick" x="552.5" y="330" text-anchor="middle">60</text>
+<line class="grid" x1="660.0" x2="660.0" y1="88" y2="314"/>
+<text class="tick" x="660.0" y="330" text-anchor="middle">80</text>
+<text x="445.0" y="350" text-anchor="middle">Msps</text>
+<g><title>Python simulator, stock: 8 Msps lossless; ceiling 8.5 Msps (one core, gevent hand-off)</title><path d="M230.0,96 L269.0,96 Q273.0,96 273.0,100 L273.0,132 Q273.0,136 269.0,136 L230.0,136 Z" fill="var(--s1)"/></g>
+<text class="lbl" x="220" y="120.0" text-anchor="end">Python simulator, stock</text>
+<text class="lbl" x="279.0" y="112.0">8</text>
+<text x="279.0" y="130.0">ceiling 8.5 Msps (one core, gevent hand-off)</text>
+<g><title>Python simulator, direct send: 10 Msps lossless; ceiling 10.8 Msps</title><path d="M230.0,170 L279.8,170 Q283.8,170 283.8,174 L283.8,206 Q283.8,210 279.8,210 L230.0,210 Z" fill="var(--s2)"/></g>
+<text class="lbl" x="220" y="194.0" text-anchor="end">Python simulator, direct send</text>
+<text class="lbl" x="289.8" y="186.0">10</text>
+<text x="289.8" y="204.0">ceiling 10.8 Msps</text>
+<g><title>C++ chdr_gen: 61.44 Msps lossless; no ceiling found: E320 maximum rate</title><path d="M230.0,244 L556.2,244 Q560.2,244 560.2,248 L560.2,280 Q560.2,284 556.2,284 L230.0,284 Z" fill="var(--s3)"/></g>
+<text class="lbl" x="220" y="268.0" text-anchor="end">C++ chdr_gen</text>
+<text class="lbl" x="566.2" y="260.0">61.44</text>
+<text x="554.2" y="298" text-anchor="end">no ceiling found: E320 maximum rate</text>
+</svg>

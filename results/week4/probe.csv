@@ -1,0 +1,5 @@
+send_path,gen_batch,rate,recv_frame_size,num_recv_frames,recv_buff_size,repeat,rx_cpu,rx_samples,rx_dropped,rx_overruns,rx_seq_errors,rx_timeouts,payload_bytes,fc_window_bytes,gen_achieved_sps,gen_strs,gen_eagain,gen_build_us,gen_sleep_us,gen_fc_wait_us,gen_send_us,data_plane,achieved_sps,achieved_ratio,sock_buff_warn,error,cpu_sim_pct,cpu_sim_top_thread_pct,cpu_bench_pct,cpu_bench_top_thread_pct,core_max_pct,cores_busy_sum_pct
+cpp,1,30720000.0,,,,0,fc32,152724376,0,0,0,0,1484,,30719397,58807,0,0.053,6.623,0.597,4.615,cpp,30544875,0.994,True,False,46.3,45.9,42.2,28.4,16.5,87.5
+cpp,1,61440000.0,,,,0,fc32,303898714,2,0,2,0,1484,,61438823,117019,0,0.044,2.036,0.529,3.266,cpp,60779743,0.989,True,False,65.1,64.9,61.7,46.3,30.3,111.8
+cpp,8,30720000.0,,,,0,fc32,152798576,0,0,0,0,1484,,30719940,58835,0,0.016,8.028,0.245,3.757,cpp,30559715,0.995,True,False,35.0,34.5,37.8,24.3,22.2,66.9
+cpp,8,61440000.0,,,,0,fc32,305229120,0,0,0,0,1484,,61436348,117530,0,0.016,2.713,0.248,3.037,cpp,61045824,0.994,True,False,39.9,39.4,39.9,29.8,18.2,104.6

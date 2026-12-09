@@ -1,0 +1,5 @@
+rate,recv_frame_size,num_recv_frames,recv_buff_size,repeat,rx_cpu,rx_samples,rx_dropped,rx_overruns,rx_seq_errors,rx_timeouts,payload_bytes,fc_window_bytes,achieved_sps,achieved_ratio,sock_buff_warn,error,cpu_sim_pct,cpu_sim_top_thread_pct,cpu_bench_pct,cpu_bench_top_thread_pct,core_max_pct,cores_busy_sum_pct
+4000000.0,,,212992,0,fc32,24001845,0,0,0,0,1484,212992,4000308,1.0,False,False,48.2,48.0,11.9,6.6,31.0,59.2
+4000000.0,,,0,0,fc32,24001845,0,0,0,0,1484,2500000,4000308,1.0,False,False,48.2,48.0,12.3,6.9,36.0,62.0
+8000000.0,,,212992,0,fc32,47795930,0,0,0,0,1484,212992,7965988,0.996,False,False,84.5,84.3,16.0,9.4,31.6,102.5
+8000000.0,,,0,0,fc32,47873469,0,0,0,0,1484,2500000,7978912,0.997,False,False,87.7,87.5,17.0,9.7,51.8,101.9
