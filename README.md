@@ -24,6 +24,9 @@ flowchart LR
 | **Bottleneck: control-endpoint idle poll** | `sleep_for(1 ns)` in a poll loop wakes **~17,000×/s forever**: 5.4% of a core idle, **18% of UHD's CPU while streaming**. A 100 µs sleep: **−62% wake-ups, −18% UHD CPU, +14 µs** per control round trip. Blocking instead hangs init (shared lock-free I/O mux, UHD's own FIXME) |
 | Sender batching (8 packets per send) | **−14%** UHD receive cost (interleaved runs; week 4's "2×" was a measurement confound, corrected) |
 | fc32 vs sc16 host format | no measurable difference: per-packet kernel overhead dominates, not conversion |
+| LEO pass model (real TLEs, Hamburg) | AO-73 / GOMX-1: delay 2–11 ms, Doppler **±3.4 / ±9.7 kHz** at up to **87 Hz/s**; cross-checked with Skyfield to 13 m / 0.12 Hz |
+| C++ channel emulator (`emu/`) | delay + Doppler + path loss + noise + RFI at **147 Msps on one core** (7.9× via SIMD mixer, vectorised delay, 8-lane vector noise); **2.3× real time at 61.44 Msps**; 12/12 validation tests |
+| Real recordings through an emulated pass | AO-73 (BPSK) decodes **3/24** points with Doppler vs **24/24** without: its demodulator tolerates ~±1.8 kHz of the pass's ±3.4 kHz. GOMX-1 (AFSK/FM) tolerates ~±7.8 kHz of ±9.7 kHz |
 
 ![Flame graph of UHD RX at 61.44 Msps](results/week5/plots/flame_rx_61msps.svg)
 ![Highest lossless rate by data plane](results/week4/plots/ceiling.svg)
@@ -46,11 +49,13 @@ Plus the experiments built on top: a direct-send switch (+27% ceiling), per-pack
 - [Week 4](notes/week4.md): C++ CHDR data plane, UHD's receive cost
 - [Week 5](notes/week5.md): `perf` profiling and flame graphs, the control-poll bottleneck, a correction, simulator bug #7
 - [Week 6](notes/week6.md): LEO pass model from real TLEs (AO-73, GOMX-1 over Hamburg): delay 2–11 ms, Doppler up to ±9.7 kHz at 87 Hz/s, link budget; cross-checked with Skyfield to 13 m / 0.12 Hz
+- [Week 7](notes/week7.md): real-time C++ channel emulator: validation, 7.9× optimisation, decode across an emulated pass
 
 ## Repository layout
 | Path | What |
 |---|---|
 | `gen/` | `chdr_gen`: C++ CHDR data-plane generator (UHD public `chdr_types`, `sendmmsg`, RFNoC flow control) |
+| `emu/` | `chanemu`: real-time LEO channel emulator (delay, Doppler, path loss, AWGN, RFI; AVX2) |
 | `sim/recording_source.py` | simulator sample source that plays an IQ recording |
 | `patches/` | changes to UHD 4.11.0.0's MPM simulator |
 | `tools/` | `sweep.py` (measurement harness), `uhd_rx.py` (UHD → UDP with a DDC), `audio_to_iq.py`, `plot_svg.py`, checks |
@@ -67,6 +72,7 @@ sudo apt-get install -y build-essential ccache cmake ninja-build git libboost-al
   libsystemd-dev pkg-config gr-satellites gnuradio python3-sgp4 python3-skyfield
 git clone <this repo> ~/groundstation        # scripts assume this location
 bash ~/groundstation/scripts/setup_uhd.sh       # clone UHD v4.11.0.0, apply patch, build (~30 min)
+bash ~/groundstation/scripts/build_emu.sh       # channel emulator (seconds)
 sudo sysctl -w net.core.rmem_max=67108864 net.core.wmem_max=67108864   # resets on reboot
 ```
 
