@@ -1,0 +1,52 @@
+{
+ "satellite": "GOMX-1",
+ "tle": [
+  "1 39430U 13066Q   26344.31608981  .00002384  00000+0  35981-3 0  9995",
+  "2 39430  97.6346 173.6555 0126438 231.0042 127.9851 14.69932802695786"
+ ],
+ "station": {
+  "name": "TUHH Hamburg",
+  "lat_deg": 53.4615,
+  "lon_deg": 9.9695,
+  "alt_m": 10.0
+ },
+ "freq_hz": 437250000.0,
+ "passes_in_window": 9,
+ "aos_utc": "2026-12-10T04:27:11.000Z",
+ "tca_utc": "2026-12-10T04:34:25.000Z",
+ "los_utc": "2026-12-10T04:41:40.000Z",
+ "duration_s": 869.0,
+ "max_elevation_deg": 61.441,
+ "range_km": [
+  851.079,
+  3181.632
+ ],
+ "delay_ms": [
+  2.839,
+  10.613
+ ],
+ "doppler_hz": [
+  -9731.331,
+  9730.374
+ ],
+ "max_abs_doppler_rate_hz_s": 86.588,
+ "fspl_db": [
+  143.862,
+  155.315
+ ],
+ "ebn0_db": [
+  11.541,
+  23.437
+ ],
+ "time_with_positive_margin_s": 870.0,
+ "link_assumptions": {
+  "sat_tx_power_dbm": 24.8,
+  "sat_ant_gain_dbi": 0.0,
+  "gs_ant_gain_dbi": 12.0,
+  "pointing_pol_loss_db": 3.0,
+  "atm_loss_db": 0.5,
+  "gs_system_noise_temp_k": 600,
+  "bit_rate_bps": 4800.0,
+  "required_ebn0_db": 9.6
+ }
+}

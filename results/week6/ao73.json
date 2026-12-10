@@ -1,0 +1,52 @@
+{
+ "satellite": "AO-73",
+ "tle": [
+  "1 39444U 13066AE  26343.92991072  .00007953  00000+0  46487-3 0  9992",
+  "2 39444  97.8496 319.5524 0033653 327.9455  31.9727 15.11690149706192"
+ ],
+ "station": {
+  "name": "TUHH Hamburg",
+  "lat_deg": 53.4615,
+  "lon_deg": 9.9695,
+  "alt_m": 10.0
+ },
+ "freq_hz": 145935000.0,
+ "passes_in_window": 7,
+ "aos_utc": "2026-12-10T14:20:48.000Z",
+ "tca_utc": "2026-12-10T14:26:39.000Z",
+ "los_utc": "2026-12-10T14:32:40.000Z",
+ "duration_s": 712.0,
+ "max_elevation_deg": 64.766,
+ "range_km": [
+  591.313,
+  2711.925
+ ],
+ "delay_ms": [
+  1.972,
+  9.046
+ ],
+ "doppler_hz": [
+  -3428.575,
+  3439.485
+ ],
+ "max_abs_doppler_rate_hz_s": 44.816,
+ "fspl_db": [
+  131.167,
+  144.397
+ ],
+ "ebn0_db": [
+  28.48,
+  42.154
+ ],
+ "time_with_positive_margin_s": 713.0,
+ "link_assumptions": {
+  "sat_tx_power_dbm": 24.8,
+  "sat_ant_gain_dbi": 0.0,
+  "gs_ant_gain_dbi": 12.0,
+  "pointing_pol_loss_db": 3.0,
+  "atm_loss_db": 0.5,
+  "gs_system_noise_temp_k": 600,
+  "bit_rate_bps": 1200,
+  "required_ebn0_db": 9.6
+ }
+}

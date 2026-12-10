@@ -45,6 +45,7 @@ Plus the experiments built on top: a direct-send switch (+27% ceiling), per-pack
 - [Week 3](notes/week3.md): measurement harness, simulator ceiling and its cause
 - [Week 4](notes/week4.md): C++ CHDR data plane, UHD's receive cost
 - [Week 5](notes/week5.md): `perf` profiling and flame graphs, the control-poll bottleneck, a correction, simulator bug #7
+- [Week 6](notes/week6.md): LEO pass model from real TLEs (AO-73, GOMX-1 over Hamburg): delay 2–11 ms, Doppler up to ±9.7 kHz at 87 Hz/s, link budget; cross-checked with Skyfield to 13 m / 0.12 Hz
 
 ## Repository layout
 | Path | What |
@@ -63,7 +64,7 @@ sudo apt-get install -y build-essential ccache cmake ninja-build git libboost-al
   libncurses-dev python3-mako python3-ruamel.yaml python3-numpy python3-requests python3-setuptools \
   pybind11-dev python3-pybind11 libgrpc++-dev libprotobuf-dev protobuf-compiler protobuf-compiler-grpc \
   python3-grpcio python3-protobuf python3-gevent python3-pyudev python3-pyroute2 python3-netaddr \
-  libsystemd-dev pkg-config gr-satellites gnuradio
+  libsystemd-dev pkg-config gr-satellites gnuradio python3-sgp4 python3-skyfield
 git clone <this repo> ~/groundstation        # scripts assume this location
 bash ~/groundstation/scripts/setup_uhd.sh       # clone UHD v4.11.0.0, apply patch, build (~30 min)
 sudo sysctl -w net.core.rmem_max=67108864 net.core.wmem_max=67108864   # resets on reboot
