@@ -1,0 +1,18 @@
+{
+ "runs": [
+  "fcfreq_uhd_r1",
+  "fcfreq_uhd_r2"
+ ],
+ "threads_pct": {
+  "bmark_rx_stream": 76.4,
+  "uhd_ctrl_ep0001": 23.5
+ },
+ "receive_thread_pct": {
+  "recv": 34.0,
+  "uhd": 26.4,
+  "poll": 17.8,
+  "copy": 12.4,
+  "convert": 4.9,
+  "flow": 4.5
+ }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="626" viewBox="0 0 880 626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="UHD profile at 61.44 Msps: the receive thread takes 76% of samples and the control thread 24%. Most receive time goes on getting packets through the operating system.">
+<text x="20.0" y="30" font-size="21" font-weight="600" fill="#e6edf3" text-anchor="start">Where UHD spends its time receiving at 61.44 Msps</text>
+<text x="20.0" y="53" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start">Share of CPU samples, mean of two profiled runs</text>
+<rect x="20.0" y="72" width="639.4" height="54" rx="8" fill="#8b949e" stroke="none" stroke-width="1.5"/>
+<rect x="665.4" y="72" width="194.6" height="54" rx="8" fill="#f778ba" stroke="none" stroke-width="1.5"/>
+<text x="341.2" y="96" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle">Receive thread  76%</text>
+<text x="341.2" y="115" font-size="13" font-weight="400" fill="#0d1117" text-anchor="middle">moves the samples</text>
+<text x="761.2" y="96" font-size="17" font-weight="700" fill="#0d1117" text-anchor="middle">Control thread  24%</text>
+<text x="761.2" y="115" font-size="13" font-weight="400" fill="#0d1117" text-anchor="middle">moves no data</text>
+<text x="20.0" y="164" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start">Inside the receive thread</text>
+<text x="20.0" y="197" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Receiving each packet</text>
+<text x="20.0" y="215" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">recv(): network code in the kernel</text>
+<rect x="300.0" y="185" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="185" width="490.0" height="32" rx="6" fill="#6cb0ff" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="208" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">34%</text>
+<text x="20.0" y="249" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">UHD's own packet handling</text>
+<text x="20.0" y="267" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">headers, buffers, timestamps</text>
+<rect x="300.0" y="237" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="237" width="380.5" height="32" rx="6" fill="#f0a840" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="260" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">26%</text>
+<text x="20.0" y="301" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Waiting for the next packet</text>
+<text x="20.0" y="319" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">poll()</text>
+<rect x="300.0" y="289" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="289" width="256.5" height="32" rx="6" fill="#6cb0ff" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="312" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">18%</text>
+<text x="20.0" y="353" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Copying the data to UHD</text>
+<text x="20.0" y="371" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">from the kernel to user memory</text>
+<rect x="300.0" y="341" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="341" width="178.7" height="32" rx="6" fill="#6cb0ff" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="364" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">12%</text>
+<text x="20.0" y="405" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Converting the samples</text>
+<text x="20.0" y="423" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">16-bit integers to floating point</text>
+<rect x="300.0" y="393" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="393" width="70.6" height="32" rx="6" fill="#f0a840" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="416" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">5%</text>
+<text x="20.0" y="457" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Sending flow-control replies</text>
+<text x="20.0" y="475" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">tells the radio to keep sending</text>
+<rect x="300.0" y="445" width="490.0" height="32" rx="6" fill="#21262d" stroke="none" stroke-width="1.5"/>
+<rect x="300.0" y="445" width="64.9" height="32" rx="6" fill="#6cb0ff" stroke="none" stroke-width="1.5"/>
+<text x="860.0" y="468" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="end">4%</text>
+<rect x="20.0" y="500" width="14.0" height="14" rx="3" fill="#6cb0ff" stroke="none" stroke-width="1.5"/>
+<text x="42.0" y="512" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Getting packets through the operating system: 69%</text>
+<rect x="500.0" y="500" width="14.0" height="14" rx="3" fill="#f0a840" stroke="none" stroke-width="1.5"/>
+<text x="522.0" y="512" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">UHD's own work: 31%</text>
+<rect x="20.0" y="536" width="840.0" height="72" rx="10" fill="#2a1422" stroke="#f778ba" stroke-width="1.5"/>
+<text x="38.0" y="565" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">Why the control thread is busy</text>
+<text x="38.0" y="588" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start">It sleeps for 1 ns at a time and wakes about 17,000 times a second. A 100 µs sleep cut UHD's CPU by 18%.</text>
+</svg>

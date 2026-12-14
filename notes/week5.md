@@ -13,14 +13,16 @@ Receive thread (`bmark_rx_stream`), share of its samples, simulator flow-control
 
 | Stage | Share |
 |---|---|
-| inside any syscall | ~57-60% |
-| `recv()` | ~38% |
-| kernel UDP/socket receive code | ~25% |
-| copy to user space (`copyout`) | ~10% |
-| waiting in `poll()` | ~9-13% |
-| sc16 -> fc32 conversion (SIMD) | ~5-6% |
-| CHDR header parsing | ~4.5% |
+| inside any syscall | ~57-59% |
+| `recv()` | ~46% |
+| kernel UDP/socket receive code | ~31% |
+| copy to user space (`copyout`) | ~11-14% |
+| waiting in `poll()` | ~17-19% |
+| sc16 -> fc32 conversion (SIMD) | ~5% |
+| CHDR header parsing | ~4% |
 | sending flow-control status (STRS) | ~4.5% |
+
+These are the two `fcfreq_uhd` runs, and the stages overlap (`copyout` is inside `recv()`). Correction: the `recv()`, kernel, copy and `poll()` rows first showed values from runs made before the flow-control fix (about 38%, 25%, 10% and 9-13%).
 
 UHD's receive cost is the kernel's per-packet UDP path, not sample conversion. That matches week 4's fc32 ≈ sc16 result. UHD's recv strategy (`udp_common.hpp: recv_udp_packet`): try `recv(MSG_DONTWAIT)`; if empty, `poll()` then `recv()`.
 

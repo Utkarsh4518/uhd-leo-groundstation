@@ -20,7 +20,7 @@ Measured under WSL2 on an i7-14650HX. Treat the figures as indicative; a native 
 | Live decode through the emulated USRP | 68 of 68 frames byte-identical to the original recordings (Python data plane), 41 of 41 with the C++ data plane |
 | Stock simulator limit | 8.5 Msps on one core. MPM runs under gevent, and each packet's greenlet hand-off costs 31.9 of 43.5 µs |
 | C++ data plane (`gen/chdr_gen.cpp`) | 61.44 Msps (the E320's maximum) with no drops, overruns or sequence errors in 72 runs |
-| UHD receive cost at 61.44 Msps (`perf`) | About 1.6 to 1.9 µs per packet. The receive thread spends 57 to 60% of its time in system calls (kernel UDP path about 25%, copy to user about 10%) and 5 to 6% converting samples |
+| UHD receive cost at 61.44 Msps (`perf`) | About 1.6 to 1.9 µs per packet. The receive thread spends about 58% of its time in system calls (UDP and socket code about 31%, copy to user about 12%) and about 5% converting samples |
 | Control endpoint idle poll | `sleep_for(1 ns)` in a poll loop wakes about 17,000 times a second: 5.4% of a core when idle. A 100 µs sleep gives 62% fewer wake-ups and 18% less UHD CPU while streaming, for 14 µs more per control round trip. Blocking instead hangs device init (the I/O mux has no locking, noted in a UHD FIXME) |
 | Sender batching (8 packets per send) | 14% lower UHD receive cost. An earlier figure of 2x was wrong: the runs were not interleaved |
 | fc32 vs sc16 host format | No measurable difference. Per-packet kernel overhead outweighs conversion |
@@ -31,7 +31,15 @@ Measured under WSL2 on an i7-14650HX. Treat the figures as indicative; a native 
 | GPU offload (RTX 5050, CUDA) | Mix and FFT interference detection at up to 1.6 Gsps. At 4096-sample chunks only zero-copy keeps up with 61.44 Msps. Copies are 89% of the pinned-memory pipeline. Detection needs about 10x less host CPU than on the CPU; mixing alone gains nothing |
 | Decoder thresholds and interference | 90% of frames decode at Eb/N0 5.6 dB (coded BPSK) and 26.4 dB (AFSK over FM). A tone inside the BPSK signal acts like added noise, within about 1 dB. FM withstands about 10 dB more (capture effect) |
 
-![Flame graph of UHD RX at 61.44 Msps](results/week5/plots/flame_rx_61msps.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/rx-time-dark.svg">
+    <img src="docs/rx-time-light.svg" width="880" alt="UHD profile at 61.44 Msps: the receive thread takes 76% of samples and the control thread, which moves no data, 24%. Most receive time goes on getting packets through the operating system">
+  </picture>
+</p>
+
+Every function is in the [full flame graph](results/week5/plots/flame_rx_61msps.svg); the [week 5 notes](notes/week5.md) explain it.
+
 ![Highest lossless rate by data plane](results/week4/plots/ceiling.svg)
 
 ## Fixes to the UHD 4.11.0.0 MPM simulator
@@ -72,7 +80,7 @@ The patch also carries the experiment switches: direct send (27% higher limit), 
 | `tools/` | measurement harness (`sweep.py`), UHD receiver (`uhd_rx.py`), IQ conversion, pass model, charts and checks |
 | `scripts/` | setup, build, run and every experiment |
 | `viz/` | the pass simulator page and its template |
-| `docs/` | the diagrams above |
+| `docs/` | the diagram and chart above |
 | `results/` | sweep CSVs and charts |
 | `notes/` | weekly write-ups |
 
