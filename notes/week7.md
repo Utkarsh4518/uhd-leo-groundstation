@@ -57,11 +57,13 @@ At every 30 s of the pass, the recording (one telemetry frame) went through the 
 
 | Satellite (modulation, band) | Pass Doppler | Decoded **with** Doppler | Decoded **without** Doppler | Decoder's Doppler tolerance |
 |---|---|---|---|---|
-| AO-73 (BPSK 1200, VHF), link-budget SNR | ±3.4 kHz | **3 / 24** (only \|f\| ≤ 1.83 kHz) | **24 / 24** | ~±1.8 kHz |
+| AO-73 (BPSK 1200, VHF), link-budget SNR | ±3.4 kHz | **3 / 24** (only \|f\| ≤ 1.83 kHz) | **24 / 24** | ~±1.8 kHz (corrected in week 8: −2.3…+1.4 kHz, see below) |
 | GOMX-1 (AFSK 4800 over FM, UHF), SNR 30 dB | ±9.7 kHz | **10 / 29** (only \|f\| ≤ 7.83 kHz) | **28 / 29** | ~±7.8 kHz |
 | GOMX-1, link-budget SNR | ±9.7 kHz | 1 / 29 | 0 / 29 | (SNR-limited) |
 
 - **AO-73 is Doppler-limited:** its Eb/N0 is 29–42 dB the whole pass, yet it decodes only near closest approach. Removing Doppler (perfect correction) restores every point. The ±1.8 kHz tolerance is the BPSK demodulator's carrier-acquisition range.
+
+> **Correction (week 8):** the AO-73 IQ used here had its carrier at **−899 Hz**, not 0 Hz: the week-2 audio→IQ conversion assumed the audio carrier at 1500 Hz, but it is at ~600 Hz (measured by squaring the BPSK signal, `tools/carrier_check.py`). The Doppler-limited conclusion stands (week 8 repeats it with the corrected IQ). The tolerance is better stated as a **window of about −2.3 to +1.4 kHz** around the carrier, measured directly with constant offsets in [week 8](week8.md). The decoder's window is lopsided, not ±1.8 kHz.
 - **The FM/AFSK path tolerates ~4× more offset** (~±7.8 kHz: the FM channel filter is wide and a constant offset only adds a DC term after the discriminator). But GOMX-1's UHF Doppler is ±9.7 kHz, so the pass edges still fail.
 - **GOMX-1 at the assumed link budget is SNR-limited:** C/N0 ≈ 60 dB-Hz at closest approach, ~16 dB in a ~25 kHz FM bandwidth, near FM threshold. This reflects the assumed parameters (300 mW, 12 dBi Yagi, 600 K), not GOMX-1's real link.
 

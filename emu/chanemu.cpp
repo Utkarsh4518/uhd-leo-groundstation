@@ -294,6 +294,7 @@ int main(int argc, char** argv)
 {
     std::string in_path = "-", out_path = "-", profile_path, stats_path, mixer = "simd";
     std::string delay_mode = "block", noise_mode = "simd"; // block|exact, simd|scalar
+    uint64_t seed = 12345; // noise seed (--seed): independent trials
     double fs = 480e3, t0 = 0, time_scale = 1.0, snr_ref_db = NAN, const_doppler = NAN,
            const_delay = NAN, doppler_scale = 1.0;
     size_t block = 4096;
@@ -326,6 +327,7 @@ int main(int argc, char** argv)
         else if (k == "--mixer") mixer = v();
         else if (k == "--delay-mode") delay_mode = v();
         else if (k == "--noise") noise_mode = v();
+        else if (k == "--seed") seed = std::stoull(v());
         else if (k == "--no-doppler") use_doppler = false;
         else if (k == "--no-delay") use_delay = false;
         else if (k == "--no-gain") use_gain = false;
@@ -388,7 +390,8 @@ int main(int argc, char** argv)
         rfi.on ? std::sqrt((add_noise ? noise_power : float(sig_power)) * float(std::pow(10.0, rfi.inr_db / 10)))
                : 0.0f;
     FastGauss rng;
-    FastNoise vrng(12345);
+    FastNoise vrng(seed);
+    rng.s[0] ^= uint32_t(seed * 0x9E3779B97F4A7C15ull); // scalar generator: different stream per seed too
 
     const size_t total = input.size() * size_t(std::max(loops, 1));
     std::vector<cf> a(block), b(block), noise(block), tone(block);

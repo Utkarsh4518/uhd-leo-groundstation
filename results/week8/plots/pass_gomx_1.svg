@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="GOMX-1 pass (+6 dB margin): SNR-limited edges, predicted within 2-3 decodes">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .sub { font-size: 12px; }
+  .tick { font-variant-numeric: tabular-nums; }
+  .lbl { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .ref { stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+</style>
+<rect width="720" height="400" fill="var(--surface)"/>
+<text class="title" x="64" y="24">GOMX-1 pass (+6 dB margin): SNR-limited edges, predicted within 2-3 decodes</text>
+<text class="sub" x="64" y="42">Every 15 s of the 10 Dec pass. raw: no Doppler correction; TLE: corrected with a 4-day-old TLE</text>
+<line class="grid" x1="64" x2="580" y1="348.0" y2="348.0"/>
+<text class="tick" x="56" y="352.0" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="580" y1="295.2" y2="295.2"/>
+<text class="tick" x="56" y="299.2" text-anchor="end">20</text>
+<line class="grid" x1="64" x2="580" y1="242.4" y2="242.4"/>
+<text class="tick" x="56" y="246.4" text-anchor="end">40</text>
+<line class="grid" x1="64" x2="580" y1="189.6" y2="189.6"/>
+<text class="tick" x="56" y="193.6" text-anchor="end">60</text>
+<line class="grid" x1="64" x2="580" y1="136.8" y2="136.8"/>
+<text class="tick" x="56" y="140.8" text-anchor="end">80</text>
+<line class="grid" x1="64" x2="580" y1="84.0" y2="84.0"/>
+<text class="tick" x="56" y="88.0" text-anchor="end">100</text>
+<line class="axis" x1="64" x2="580" y1="348.0" y2="348.0"/>
+<text class="tick" x="64.0" y="370" text-anchor="middle">-7.5</text>
+<text class="tick" x="150.0" y="370" text-anchor="middle">-5</text>
+<text class="tick" x="236.0" y="370" text-anchor="middle">-2.5</text>
+<text class="tick" x="322.0" y="370" text-anchor="middle">0</text>
+<text class="tick" x="408.0" y="370" text-anchor="middle">2.5</text>
+<text class="tick" x="494.0" y="370" text-anchor="middle">5</text>
+<text class="tick" x="580.0" y="370" text-anchor="middle">7.5</text>
+<text x="322.0" y="388" text-anchor="middle">Minutes from closest approach</text>
+<text x="16" y="216.0" text-anchor="middle" transform="rotate(-90 16 216.0)">Decode (%)</text>
+<path d="M73.2,348.0 L81.8,348.0 L90.4,348.0 L99.0,348.0 L107.6,348.0 L116.2,348.0 L124.8,348.0 L133.4,348.0 L142.0,348.0 L150.6,348.0 L159.2,348.0 L167.8,348.0 L176.4,348.0 L185.0,348.0 L193.6,348.0 L202.2,348.0 L210.8,348.0 L219.4,348.0 L228.0,348.0 L236.6,346.2 L245.2,277.0 L253.8,187.5 L262.4,127.0 L271.0,91.9 L279.6,84.0 L288.2,256.7 L296.8,99.6 L305.4,136.8 L314.0,84.0 L322.6,114.9 L331.2,111.7 L339.8,189.1 L348.4,263.0 L357.0,144.2 L365.6,86.4 L374.2,128.4 L382.8,182.7 L391.4,260.4 L400.0,323.4 L408.6,348.0 L417.2,348.0 L425.8,348.0 L434.4,348.0 L443.0,348.0 L451.6,348.0 L460.2,348.0 L468.8,348.0 L477.4,348.0 L486.0,348.0 L494.6,348.0 L503.2,348.0 L511.8,348.0 L520.4,348.0 L529.0,348.0 L537.6,348.0 L546.2,348.0 L554.8,348.0 L563.4,348.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<g><title>raw, predicted: -7.23333 min, 0%</title><circle cx="73.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -6.98333 min, 0%</title><circle cx="81.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -6.73333 min, 0%</title><circle cx="90.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -6.48333 min, 0%</title><circle cx="99.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -6.23333 min, 0%</title><circle cx="107.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -5.98333 min, 0%</title><circle cx="116.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -5.73333 min, 0%</title><circle cx="124.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -5.48333 min, 0%</title><circle cx="133.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -5.23333 min, 0%</title><circle cx="142.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -4.98333 min, 0%</title><circle cx="150.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -4.73333 min, 0%</title><circle cx="159.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -4.48333 min, 0%</title><circle cx="167.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -4.23333 min, 0%</title><circle cx="176.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -3.98333 min, 0%</title><circle cx="185.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -3.73333 min, 0%</title><circle cx="193.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -3.48333 min, 0%</title><circle cx="202.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -3.23333 min, 0%</title><circle cx="210.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -2.98333 min, 0%</title><circle cx="219.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -2.73333 min, 0%</title><circle cx="228.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -2.48333 min, 1%</title><circle cx="236.6" cy="346.2" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -2.23333 min, 27%</title><circle cx="245.2" cy="277.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -1.98333 min, 61%</title><circle cx="253.8" cy="187.5" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -1.73333 min, 84%</title><circle cx="262.4" cy="127.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -1.48333 min, 97%</title><circle cx="271.0" cy="91.9" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -1.23333 min, 100%</title><circle cx="279.6" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -0.983333 min, 35%</title><circle cx="288.2" cy="256.7" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -0.733333 min, 94%</title><circle cx="296.8" cy="99.6" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -0.483333 min, 80%</title><circle cx="305.4" cy="136.8" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: -0.233333 min, 100%</title><circle cx="314.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 0.0166667 min, 88%</title><circle cx="322.6" cy="114.9" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 0.266667 min, 90%</title><circle cx="331.2" cy="111.7" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 0.516667 min, 60%</title><circle cx="339.8" cy="189.1" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 0.766667 min, 32%</title><circle cx="348.4" cy="263.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 1.01667 min, 77%</title><circle cx="357.0" cy="144.2" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 1.26667 min, 99%</title><circle cx="365.6" cy="86.4" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 1.51667 min, 83%</title><circle cx="374.2" cy="128.4" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 1.76667 min, 63%</title><circle cx="382.8" cy="182.7" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 2.01667 min, 33%</title><circle cx="391.4" cy="260.4" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 2.26667 min, 9%</title><circle cx="400.0" cy="323.4" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 2.51667 min, 0%</title><circle cx="408.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 2.76667 min, 0%</title><circle cx="417.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 3.01667 min, 0%</title><circle cx="425.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 3.26667 min, 0%</title><circle cx="434.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 3.51667 min, 0%</title><circle cx="443.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 3.76667 min, 0%</title><circle cx="451.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 4.01667 min, 0%</title><circle cx="460.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 4.26667 min, 0%</title><circle cx="468.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 4.51667 min, 0%</title><circle cx="477.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 4.76667 min, 0%</title><circle cx="486.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 5.01667 min, 0%</title><circle cx="494.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 5.26667 min, 0%</title><circle cx="503.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 5.51667 min, 0%</title><circle cx="511.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 5.76667 min, 0%</title><circle cx="520.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 6.01667 min, 0%</title><circle cx="529.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 6.26667 min, 0%</title><circle cx="537.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 6.51667 min, 0%</title><circle cx="546.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 6.76667 min, 0%</title><circle cx="554.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, predicted: 7.01667 min, 0%</title><circle cx="563.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>raw, decoded: -7.23333 min, 0%</title><circle cx="73.2" cy="348.0" r="8" fill="transparent"/><circle cx="73.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -6.98333 min, 0%</title><circle cx="81.8" cy="348.0" r="8" fill="transparent"/><circle cx="81.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -6.73333 min, 0%</title><circle cx="90.4" cy="348.0" r="8" fill="transparent"/><circle cx="90.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -6.48333 min, 0%</title><circle cx="99.0" cy="348.0" r="8" fill="transparent"/><circle cx="99.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -6.23333 min, 0%</title><circle cx="107.6" cy="348.0" r="8" fill="transparent"/><circle cx="107.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -5.98333 min, 0%</title><circle cx="116.2" cy="348.0" r="8" fill="transparent"/><circle cx="116.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -5.73333 min, 0%</title><circle cx="124.8" cy="348.0" r="8" fill="transparent"/><circle cx="124.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -5.48333 min, 0%</title><circle cx="133.4" cy="348.0" r="8" fill="transparent"/><circle cx="133.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -5.23333 min, 0%</title><circle cx="142.0" cy="348.0" r="8" fill="transparent"/><circle cx="142.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -4.98333 min, 0%</title><circle cx="150.6" cy="348.0" r="8" fill="transparent"/><circle cx="150.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -4.73333 min, 0%</title><circle cx="159.2" cy="348.0" r="8" fill="transparent"/><circle cx="159.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -4.48333 min, 0%</title><circle cx="167.8" cy="348.0" r="8" fill="transparent"/><circle cx="167.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -4.23333 min, 0%</title><circle cx="176.4" cy="348.0" r="8" fill="transparent"/><circle cx="176.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -3.98333 min, 0%</title><circle cx="185.0" cy="348.0" r="8" fill="transparent"/><circle cx="185.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -3.73333 min, 0%</title><circle cx="193.6" cy="348.0" r="8" fill="transparent"/><circle cx="193.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -3.48333 min, 0%</title><circle cx="202.2" cy="348.0" r="8" fill="transparent"/><circle cx="202.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -3.23333 min, 0%</title><circle cx="210.8" cy="348.0" r="8" fill="transparent"/><circle cx="210.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -2.98333 min, 0%</title><circle cx="219.4" cy="348.0" r="8" fill="transparent"/><circle cx="219.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -2.73333 min, 0%</title><circle cx="228.0" cy="348.0" r="8" fill="transparent"/><circle cx="228.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -2.48333 min, 0%</title><circle cx="236.6" cy="348.0" r="8" fill="transparent"/><circle cx="236.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -2.23333 min, 0%</title><circle cx="245.2" cy="348.0" r="8" fill="transparent"/><circle cx="245.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -1.98333 min, 0%</title><circle cx="253.8" cy="348.0" r="8" fill="transparent"/><circle cx="253.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -1.73333 min, 100%</title><circle cx="262.4" cy="84.0" r="8" fill="transparent"/><circle cx="262.4" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -1.48333 min, 100%</title><circle cx="271.0" cy="84.0" r="8" fill="transparent"/><circle cx="271.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -1.23333 min, 0%</title><circle cx="279.6" cy="348.0" r="8" fill="transparent"/><circle cx="279.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -0.983333 min, 0%</title><circle cx="288.2" cy="348.0" r="8" fill="transparent"/><circle cx="288.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -0.733333 min, 0%</title><circle cx="296.8" cy="348.0" r="8" fill="transparent"/><circle cx="296.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -0.483333 min, 100%</title><circle cx="305.4" cy="84.0" r="8" fill="transparent"/><circle cx="305.4" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: -0.233333 min, 100%</title><circle cx="314.0" cy="84.0" r="8" fill="transparent"/><circle cx="314.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 0.0166667 min, 100%</title><circle cx="322.6" cy="84.0" r="8" fill="transparent"/><circle cx="322.6" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 0.266667 min, 100%</title><circle cx="331.2" cy="84.0" r="8" fill="transparent"/><circle cx="331.2" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 0.516667 min, 100%</title><circle cx="339.8" cy="84.0" r="8" fill="transparent"/><circle cx="339.8" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 0.766667 min, 100%</title><circle cx="348.4" cy="84.0" r="8" fill="transparent"/><circle cx="348.4" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 1.01667 min, 0%</title><circle cx="357.0" cy="348.0" r="8" fill="transparent"/><circle cx="357.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 1.26667 min, 0%</title><circle cx="365.6" cy="348.0" r="8" fill="transparent"/><circle cx="365.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 1.51667 min, 100%</title><circle cx="374.2" cy="84.0" r="8" fill="transparent"/><circle cx="374.2" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 1.76667 min, 100%</title><circle cx="382.8" cy="84.0" r="8" fill="transparent"/><circle cx="382.8" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 2.01667 min, 0%</title><circle cx="391.4" cy="348.0" r="8" fill="transparent"/><circle cx="391.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 2.26667 min, 0%</title><circle cx="400.0" cy="348.0" r="8" fill="transparent"/><circle cx="400.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 2.51667 min, 0%</title><circle cx="408.6" cy="348.0" r="8" fill="transparent"/><circle cx="408.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 2.76667 min, 0%</title><circle cx="417.2" cy="348.0" r="8" fill="transparent"/><circle cx="417.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 3.01667 min, 0%</title><circle cx="425.8" cy="348.0" r="8" fill="transparent"/><circle cx="425.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 3.26667 min, 0%</title><circle cx="434.4" cy="348.0" r="8" fill="transparent"/><circle cx="434.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 3.51667 min, 0%</title><circle cx="443.0" cy="348.0" r="8" fill="transparent"/><circle cx="443.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 3.76667 min, 0%</title><circle cx="451.6" cy="348.0" r="8" fill="transparent"/><circle cx="451.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 4.01667 min, 0%</title><circle cx="460.2" cy="348.0" r="8" fill="transparent"/><circle cx="460.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 4.26667 min, 0%</title><circle cx="468.8" cy="348.0" r="8" fill="transparent"/><circle cx="468.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 4.51667 min, 0%</title><circle cx="477.4" cy="348.0" r="8" fill="transparent"/><circle cx="477.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 4.76667 min, 0%</title><circle cx="486.0" cy="348.0" r="8" fill="transparent"/><circle cx="486.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 5.01667 min, 0%</title><circle cx="494.6" cy="348.0" r="8" fill="transparent"/><circle cx="494.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 5.26667 min, 0%</title><circle cx="503.2" cy="348.0" r="8" fill="transparent"/><circle cx="503.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 5.51667 min, 0%</title><circle cx="511.8" cy="348.0" r="8" fill="transparent"/><circle cx="511.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 5.76667 min, 0%</title><circle cx="520.4" cy="348.0" r="8" fill="transparent"/><circle cx="520.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 6.01667 min, 0%</title><circle cx="529.0" cy="348.0" r="8" fill="transparent"/><circle cx="529.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 6.26667 min, 0%</title><circle cx="537.6" cy="348.0" r="8" fill="transparent"/><circle cx="537.6" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 6.51667 min, 0%</title><circle cx="546.2" cy="348.0" r="8" fill="transparent"/><circle cx="546.2" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 6.76667 min, 0%</title><circle cx="554.8" cy="348.0" r="8" fill="transparent"/><circle cx="554.8" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>raw, decoded: 7.01667 min, 0%</title><circle cx="563.4" cy="348.0" r="8" fill="transparent"/><circle cx="563.4" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<path d="M73.2,348.0 L81.8,348.0 L90.4,348.0 L99.0,348.0 L107.6,348.0 L116.2,348.0 L124.8,348.0 L133.4,348.0 L142.0,348.0 L150.6,348.0 L159.2,348.0 L167.8,348.0 L176.4,348.0 L185.0,311.6 L193.6,273.0 L202.2,234.2 L210.8,193.0 L219.4,170.6 L228.0,152.9 L236.6,135.5 L245.2,117.3 L253.8,108.0 L262.4,99.3 L271.0,90.3 L279.6,84.0 L288.2,84.0 L296.8,84.0 L305.4,84.0 L314.0,84.0 L322.6,84.0 L331.2,84.0 L339.8,84.0 L348.4,84.0 L357.0,84.0 L365.6,86.4 L374.2,95.1 L382.8,104.1 L391.4,113.0 L400.0,127.3 L408.6,145.0 L417.2,162.7 L425.8,179.3 L434.4,215.2 L443.0,254.8 L451.6,293.6 L460.2,331.6 L468.8,348.0 L477.4,348.0 L486.0,348.0 L494.6,348.0 L503.2,348.0 L511.8,348.0 L520.4,348.0 L529.0,348.0 L537.6,348.0 L546.2,348.0 L554.8,348.0 L563.4,348.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<g><title>TLE, predicted: -7.23333 min, 0%</title><circle cx="73.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -6.98333 min, 0%</title><circle cx="81.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -6.73333 min, 0%</title><circle cx="90.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -6.48333 min, 0%</title><circle cx="99.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -6.23333 min, 0%</title><circle cx="107.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -5.98333 min, 0%</title><circle cx="116.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -5.73333 min, 0%</title><circle cx="124.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -5.48333 min, 0%</title><circle cx="133.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -5.23333 min, 0%</title><circle cx="142.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -4.98333 min, 0%</title><circle cx="150.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -4.73333 min, 0%</title><circle cx="159.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -4.48333 min, 0%</title><circle cx="167.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -4.23333 min, 0%</title><circle cx="176.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -3.98333 min, 14%</title><circle cx="185.0" cy="311.6" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -3.73333 min, 28%</title><circle cx="193.6" cy="273.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -3.48333 min, 43%</title><circle cx="202.2" cy="234.2" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -3.23333 min, 59%</title><circle cx="210.8" cy="193.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -2.98333 min, 67%</title><circle cx="219.4" cy="170.6" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -2.73333 min, 74%</title><circle cx="228.0" cy="152.9" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -2.48333 min, 80%</title><circle cx="236.6" cy="135.5" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -2.23333 min, 87%</title><circle cx="245.2" cy="117.3" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -1.98333 min, 91%</title><circle cx="253.8" cy="108.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -1.73333 min, 94%</title><circle cx="262.4" cy="99.3" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -1.48333 min, 98%</title><circle cx="271.0" cy="90.3" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -1.23333 min, 100%</title><circle cx="279.6" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -0.983333 min, 100%</title><circle cx="288.2" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -0.733333 min, 100%</title><circle cx="296.8" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -0.483333 min, 100%</title><circle cx="305.4" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: -0.233333 min, 100%</title><circle cx="314.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 0.0166667 min, 100%</title><circle cx="322.6" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 0.266667 min, 100%</title><circle cx="331.2" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 0.516667 min, 100%</title><circle cx="339.8" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 0.766667 min, 100%</title><circle cx="348.4" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 1.01667 min, 100%</title><circle cx="357.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 1.26667 min, 99%</title><circle cx="365.6" cy="86.4" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 1.51667 min, 96%</title><circle cx="374.2" cy="95.1" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 1.76667 min, 92%</title><circle cx="382.8" cy="104.1" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 2.01667 min, 89%</title><circle cx="391.4" cy="113.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 2.26667 min, 84%</title><circle cx="400.0" cy="127.3" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 2.51667 min, 77%</title><circle cx="408.6" cy="145.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 2.76667 min, 70%</title><circle cx="417.2" cy="162.7" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 3.01667 min, 64%</title><circle cx="425.8" cy="179.3" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 3.26667 min, 50%</title><circle cx="434.4" cy="215.2" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 3.51667 min, 35%</title><circle cx="443.0" cy="254.8" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 3.76667 min, 21%</title><circle cx="451.6" cy="293.6" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 4.01667 min, 6%</title><circle cx="460.2" cy="331.6" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 4.26667 min, 0%</title><circle cx="468.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 4.51667 min, 0%</title><circle cx="477.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 4.76667 min, 0%</title><circle cx="486.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 5.01667 min, 0%</title><circle cx="494.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 5.26667 min, 0%</title><circle cx="503.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 5.51667 min, 0%</title><circle cx="511.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 5.76667 min, 0%</title><circle cx="520.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 6.01667 min, 0%</title><circle cx="529.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 6.26667 min, 0%</title><circle cx="537.6" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 6.51667 min, 0%</title><circle cx="546.2" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 6.76667 min, 0%</title><circle cx="554.8" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, predicted: 7.01667 min, 0%</title><circle cx="563.4" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>TLE, decoded: -7.23333 min, 0%</title><circle cx="73.2" cy="348.0" r="8" fill="transparent"/><circle cx="73.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -6.98333 min, 0%</title><circle cx="81.8" cy="348.0" r="8" fill="transparent"/><circle cx="81.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -6.73333 min, 0%</title><circle cx="90.4" cy="348.0" r="8" fill="transparent"/><circle cx="90.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -6.48333 min, 0%</title><circle cx="99.0" cy="348.0" r="8" fill="transparent"/><circle cx="99.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -6.23333 min, 0%</title><circle cx="107.6" cy="348.0" r="8" fill="transparent"/><circle cx="107.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -5.98333 min, 0%</title><circle cx="116.2" cy="348.0" r="8" fill="transparent"/><circle cx="116.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -5.73333 min, 0%</title><circle cx="124.8" cy="348.0" r="8" fill="transparent"/><circle cx="124.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -5.48333 min, 0%</title><circle cx="133.4" cy="348.0" r="8" fill="transparent"/><circle cx="133.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -5.23333 min, 0%</title><circle cx="142.0" cy="348.0" r="8" fill="transparent"/><circle cx="142.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -4.98333 min, 0%</title><circle cx="150.6" cy="348.0" r="8" fill="transparent"/><circle cx="150.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -4.73333 min, 0%</title><circle cx="159.2" cy="348.0" r="8" fill="transparent"/><circle cx="159.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -4.48333 min, 0%</title><circle cx="167.8" cy="348.0" r="8" fill="transparent"/><circle cx="167.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -4.23333 min, 0%</title><circle cx="176.4" cy="348.0" r="8" fill="transparent"/><circle cx="176.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -3.98333 min, 0%</title><circle cx="185.0" cy="348.0" r="8" fill="transparent"/><circle cx="185.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -3.73333 min, 0%</title><circle cx="193.6" cy="348.0" r="8" fill="transparent"/><circle cx="193.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -3.48333 min, 100%</title><circle cx="202.2" cy="84.0" r="8" fill="transparent"/><circle cx="202.2" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -3.23333 min, 0%</title><circle cx="210.8" cy="348.0" r="8" fill="transparent"/><circle cx="210.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -2.98333 min, 100%</title><circle cx="219.4" cy="84.0" r="8" fill="transparent"/><circle cx="219.4" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -2.73333 min, 100%</title><circle cx="228.0" cy="84.0" r="8" fill="transparent"/><circle cx="228.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -2.48333 min, 0%</title><circle cx="236.6" cy="348.0" r="8" fill="transparent"/><circle cx="236.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -2.23333 min, 0%</title><circle cx="245.2" cy="348.0" r="8" fill="transparent"/><circle cx="245.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -1.98333 min, 100%</title><circle cx="253.8" cy="84.0" r="8" fill="transparent"/><circle cx="253.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -1.73333 min, 100%</title><circle cx="262.4" cy="84.0" r="8" fill="transparent"/><circle cx="262.4" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -1.48333 min, 100%</title><circle cx="271.0" cy="84.0" r="8" fill="transparent"/><circle cx="271.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -1.23333 min, 0%</title><circle cx="279.6" cy="348.0" r="8" fill="transparent"/><circle cx="279.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -0.983333 min, 100%</title><circle cx="288.2" cy="84.0" r="8" fill="transparent"/><circle cx="288.2" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -0.733333 min, 100%</title><circle cx="296.8" cy="84.0" r="8" fill="transparent"/><circle cx="296.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -0.483333 min, 100%</title><circle cx="305.4" cy="84.0" r="8" fill="transparent"/><circle cx="305.4" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: -0.233333 min, 100%</title><circle cx="314.0" cy="84.0" r="8" fill="transparent"/><circle cx="314.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 0.0166667 min, 100%</title><circle cx="322.6" cy="84.0" r="8" fill="transparent"/><circle cx="322.6" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 0.266667 min, 100%</title><circle cx="331.2" cy="84.0" r="8" fill="transparent"/><circle cx="331.2" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 0.516667 min, 100%</title><circle cx="339.8" cy="84.0" r="8" fill="transparent"/><circle cx="339.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 0.766667 min, 100%</title><circle cx="348.4" cy="84.0" r="8" fill="transparent"/><circle cx="348.4" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 1.01667 min, 100%</title><circle cx="357.0" cy="84.0" r="8" fill="transparent"/><circle cx="357.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 1.26667 min, 100%</title><circle cx="365.6" cy="84.0" r="8" fill="transparent"/><circle cx="365.6" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 1.51667 min, 100%</title><circle cx="374.2" cy="84.0" r="8" fill="transparent"/><circle cx="374.2" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 1.76667 min, 100%</title><circle cx="382.8" cy="84.0" r="8" fill="transparent"/><circle cx="382.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 2.01667 min, 100%</title><circle cx="391.4" cy="84.0" r="8" fill="transparent"/><circle cx="391.4" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 2.26667 min, 0%</title><circle cx="400.0" cy="348.0" r="8" fill="transparent"/><circle cx="400.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 2.51667 min, 100%</title><circle cx="408.6" cy="84.0" r="8" fill="transparent"/><circle cx="408.6" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 2.76667 min, 100%</title><circle cx="417.2" cy="84.0" r="8" fill="transparent"/><circle cx="417.2" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 3.01667 min, 100%</title><circle cx="425.8" cy="84.0" r="8" fill="transparent"/><circle cx="425.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 3.26667 min, 0%</title><circle cx="434.4" cy="348.0" r="8" fill="transparent"/><circle cx="434.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 3.51667 min, 0%</title><circle cx="443.0" cy="348.0" r="8" fill="transparent"/><circle cx="443.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 3.76667 min, 0%</title><circle cx="451.6" cy="348.0" r="8" fill="transparent"/><circle cx="451.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 4.01667 min, 0%</title><circle cx="460.2" cy="348.0" r="8" fill="transparent"/><circle cx="460.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 4.26667 min, 0%</title><circle cx="468.8" cy="348.0" r="8" fill="transparent"/><circle cx="468.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 4.51667 min, 0%</title><circle cx="477.4" cy="348.0" r="8" fill="transparent"/><circle cx="477.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 4.76667 min, 0%</title><circle cx="486.0" cy="348.0" r="8" fill="transparent"/><circle cx="486.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 5.01667 min, 0%</title><circle cx="494.6" cy="348.0" r="8" fill="transparent"/><circle cx="494.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 5.26667 min, 0%</title><circle cx="503.2" cy="348.0" r="8" fill="transparent"/><circle cx="503.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 5.51667 min, 0%</title><circle cx="511.8" cy="348.0" r="8" fill="transparent"/><circle cx="511.8" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 5.76667 min, 0%</title><circle cx="520.4" cy="348.0" r="8" fill="transparent"/><circle cx="520.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 6.01667 min, 0%</title><circle cx="529.0" cy="348.0" r="8" fill="transparent"/><circle cx="529.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 6.26667 min, 0%</title><circle cx="537.6" cy="348.0" r="8" fill="transparent"/><circle cx="537.6" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 6.51667 min, 0%</title><circle cx="546.2" cy="348.0" r="8" fill="transparent"/><circle cx="546.2" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 6.76667 min, 100%</title><circle cx="554.8" cy="84.0" r="8" fill="transparent"/><circle cx="554.8" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>TLE, decoded: 7.01667 min, 0%</title><circle cx="563.4" cy="348.0" r="8" fill="transparent"/><circle cx="563.4" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<rect x="64" y="61" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="80" y="70">raw, predicted</text>
+<rect x="196.39999999999998" y="61" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="212.39999999999998" y="70">raw, decoded</text>
+<rect x="315.59999999999997" y="61" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="331.59999999999997" y="70">TLE, predicted</text>
+<rect x="447.99999999999994" y="61" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="463.99999999999994" y="70">TLE, decoded</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+ "profile": "results/week6/gomx1.csv",
+ "freq_hz": 437250000.0,
+ "truth_tle_age_at_pass_days": -0.13,
+ "pred_tle_age_at_pass_days": -4.01,
+ "residual_doppler_hz": {
+  "max_abs": 1.4,
+  "rms": 0.6,
+  "at_tca": 0.8
+ },
+ "range_error_km": {
+  "max_abs": 0.155
+ },
+ "equivalent_timing_error_s": -0.01,
+ "doppler_rms_after_timing_fit_hz": 0.5
+}

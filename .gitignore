@@ -11,6 +11,8 @@
 /results/*/*/
 !/results/*/plots/
 !/results/week7/pass_*/
+!/results/week8/pass_*/
+!/results/week8/ao73_carrier-899hz/
 
 # Local tooling
 /.claude/

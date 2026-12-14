@@ -26,7 +26,9 @@ flowchart LR
 | fc32 vs sc16 host format | no measurable difference: per-packet kernel overhead dominates, not conversion |
 | LEO pass model (real TLEs, Hamburg) | AO-73 / GOMX-1: delay 2–11 ms, Doppler **±3.4 / ±9.7 kHz** at up to **87 Hz/s**; cross-checked with Skyfield to 13 m / 0.12 Hz |
 | C++ channel emulator (`emu/`) | delay + Doppler + path loss + noise + RFI at **147 Msps on one core** (7.9× via SIMD mixer, vectorised delay, 8-lane vector noise); **2.3× real time at 61.44 Msps**; 12/12 validation tests |
-| Real recordings through an emulated pass | AO-73 (BPSK) decodes **3/24** points with Doppler vs **24/24** without: its demodulator tolerates ~±1.8 kHz of the pass's ±3.4 kHz. GOMX-1 (AFSK/FM) tolerates ~±7.8 kHz of ±9.7 kHz |
+| Real recordings through an emulated pass | Raw Doppler: AO-73 (BPSK) decodes **7/48** points, GOMX-1 10/58. **Corrected with a 4-day-old TLE** (residual 1–12 Hz): AO-73 **48/48** |
+| **Link budget predicts pass outcomes** | P = measured decode-vs-Eb/N0 curve × measured Doppler window, per pass point: **100% point agreement** for AO-73, **within 2–3 decodes** for GOMX-1 |
+| Decoder thresholds and interference | 90% frames at Eb/N0 **5.6 dB** (coded BPSK) vs **26.4 dB** (AFSK over FM). An in-band CW tone matches "interference = noise" within ~1 dB for BPSK; FM resists **~10 dB** more (capture effect) |
 
 ![Flame graph of UHD RX at 61.44 Msps](results/week5/plots/flame_rx_61msps.svg)
 ![Highest lossless rate by data plane](results/week4/plots/ceiling.svg)
@@ -50,6 +52,7 @@ Plus the experiments built on top: a direct-send switch (+27% ceiling), per-pack
 - [Week 5](notes/week5.md): `perf` profiling and flame graphs, the control-poll bottleneck, a correction, simulator bug #7
 - [Week 6](notes/week6.md): LEO pass model from real TLEs (AO-73, GOMX-1 over Hamburg): delay 2–11 ms, Doppler up to ±9.7 kHz at 87 Hz/s, link budget; cross-checked with Skyfield to 13 m / 0.12 Hz
 - [Week 7](notes/week7.md): real-time C++ channel emulator: validation, 7.9× optimisation, decode across an emulated pass
+- [Week 8](notes/week8.md): decode success vs Eb/N0, Doppler, TLE age and interference; link-budget prediction vs measured passes (Milestone C)
 
 ## Repository layout
 | Path | What |

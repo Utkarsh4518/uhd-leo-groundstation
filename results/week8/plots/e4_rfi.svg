@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="In-band tone: BPSK fails as predicted, FM resists ~10 dB longer">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .sub { font-size: 12px; }
+  .tick { font-variant-numeric: tabular-nums; }
+  .lbl { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .ref { stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+</style>
+<rect width="720" height="400" fill="var(--surface)"/>
+<text class="title" x="64" y="24">In-band tone: BPSK fails as predicted, FM resists ~10 dB longer</text>
+<text class="sub" x="64" y="42">In-band INR: tone vs noise in a bandwidth of the bit rate. Dashed: 'interference counts as noise'</text>
+<line class="grid" x1="64" x2="580" y1="348.0" y2="348.0"/>
+<text class="tick" x="56" y="352.0" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="580" y1="295.2" y2="295.2"/>
+<text class="tick" x="56" y="299.2" text-anchor="end">20</text>
+<line class="grid" x1="64" x2="580" y1="242.4" y2="242.4"/>
+<text class="tick" x="56" y="246.4" text-anchor="end">40</text>
+<line class="grid" x1="64" x2="580" y1="189.6" y2="189.6"/>
+<text class="tick" x="56" y="193.6" text-anchor="end">60</text>
+<line class="grid" x1="64" x2="580" y1="136.8" y2="136.8"/>
+<text class="tick" x="56" y="140.8" text-anchor="end">80</text>
+<line class="grid" x1="64" x2="580" y1="84.0" y2="84.0"/>
+<text class="tick" x="56" y="88.0" text-anchor="end">100</text>
+<line class="axis" x1="64" x2="580" y1="348.0" y2="348.0"/>
+<text class="tick" x="64.0" y="370" text-anchor="middle">-10</text>
+<text class="tick" x="150.0" y="370" text-anchor="middle">-5</text>
+<text class="tick" x="236.0" y="370" text-anchor="middle">0</text>
+<text class="tick" x="322.0" y="370" text-anchor="middle">5</text>
+<text class="tick" x="408.0" y="370" text-anchor="middle">10</text>
+<text class="tick" x="494.0" y="370" text-anchor="middle">15</text>
+<text class="tick" x="580.0" y="370" text-anchor="middle">20</text>
+<text x="322.0" y="388" text-anchor="middle">In-band INR (dB)</text>
+<text x="16" y="216.0" text-anchor="middle" transform="rotate(-90 16 216.0)">Frames decoded correctly (%)</text>
+<text x="588" y="98">out-of-band tone:</text>
+<text x="588" y="114">no effect to +20 dB</text>
+<path d="M64.0,84.0 L107.0,84.0 L150.0,84.0 L193.0,84.0 L236.0,84.0 L279.0,84.0 L322.0,84.0 L365.0,128.0 L408.0,348.0 L451.0,348.0 L494.0,348.0 L537.0,348.0 L580.0,348.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+<g><title>AO-73 measured: -10 dB, 100%</title><circle cx="64.0" cy="84.0" r="8" fill="transparent"/><circle cx="64.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: -7.5 dB, 100%</title><circle cx="107.0" cy="84.0" r="8" fill="transparent"/><circle cx="107.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: -5 dB, 100%</title><circle cx="150.0" cy="84.0" r="8" fill="transparent"/><circle cx="150.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: -2.5 dB, 100%</title><circle cx="193.0" cy="84.0" r="8" fill="transparent"/><circle cx="193.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 0 dB, 100%</title><circle cx="236.0" cy="84.0" r="8" fill="transparent"/><circle cx="236.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 2.5 dB, 100%</title><circle cx="279.0" cy="84.0" r="8" fill="transparent"/><circle cx="279.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 5 dB, 100%</title><circle cx="322.0" cy="84.0" r="8" fill="transparent"/><circle cx="322.0" cy="84.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 7.5 dB, 83%</title><circle cx="365.0" cy="128.0" r="8" fill="transparent"/><circle cx="365.0" cy="128.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 10 dB, 0%</title><circle cx="408.0" cy="348.0" r="8" fill="transparent"/><circle cx="408.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 12.5 dB, 0%</title><circle cx="451.0" cy="348.0" r="8" fill="transparent"/><circle cx="451.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 15 dB, 0%</title><circle cx="494.0" cy="348.0" r="8" fill="transparent"/><circle cx="494.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 17.5 dB, 0%</title><circle cx="537.0" cy="348.0" r="8" fill="transparent"/><circle cx="537.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>AO-73 measured: 20 dB, 0%</title><circle cx="580.0" cy="348.0" r="8" fill="transparent"/><circle cx="580.0" cy="348.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<path d="M64.0,84.0 L107.0,84.0 L150.0,84.0 L193.0,84.0 L236.0,84.0 L279.0,84.0 L322.0,84.0 L365.0,124.3 L408.0,348.0 L451.0,348.0 L494.0,348.0 L537.0,348.0 L580.0,348.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<g><title>AO-73 predicted: -10 dB, 100%</title><circle cx="64.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: -7.5 dB, 100%</title><circle cx="107.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: -5 dB, 100%</title><circle cx="150.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: -2.5 dB, 100%</title><circle cx="193.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 0 dB, 100%</title><circle cx="236.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 2.5 dB, 100%</title><circle cx="279.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 5 dB, 100%</title><circle cx="322.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 7.5 dB, 85%</title><circle cx="365.0" cy="124.3" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 10 dB, 0%</title><circle cx="408.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 12.5 dB, 0%</title><circle cx="451.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 15 dB, 0%</title><circle cx="494.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 17.5 dB, 0%</title><circle cx="537.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>AO-73 predicted: 20 dB, 0%</title><circle cx="580.0" cy="348.0" r="8" fill="transparent"/></g>
+<path d="M64.0,84.0 L107.0,128.0 L150.0,84.0 L193.0,84.0 L236.0,84.0 L279.0,128.0 L322.0,128.0 L365.0,84.0 L408.0,84.0 L451.0,84.0 L494.0,84.0 L537.0,216.0 L580.0,348.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>
+<g><title>GOMX-1 measured: -10 dB, 100%</title><circle cx="64.0" cy="84.0" r="8" fill="transparent"/><circle cx="64.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: -7.5 dB, 83%</title><circle cx="107.0" cy="128.0" r="8" fill="transparent"/><circle cx="107.0" cy="128.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: -5 dB, 100%</title><circle cx="150.0" cy="84.0" r="8" fill="transparent"/><circle cx="150.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: -2.5 dB, 100%</title><circle cx="193.0" cy="84.0" r="8" fill="transparent"/><circle cx="193.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 0 dB, 100%</title><circle cx="236.0" cy="84.0" r="8" fill="transparent"/><circle cx="236.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 2.5 dB, 83%</title><circle cx="279.0" cy="128.0" r="8" fill="transparent"/><circle cx="279.0" cy="128.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 5 dB, 83%</title><circle cx="322.0" cy="128.0" r="8" fill="transparent"/><circle cx="322.0" cy="128.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 7.5 dB, 100%</title><circle cx="365.0" cy="84.0" r="8" fill="transparent"/><circle cx="365.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 10 dB, 100%</title><circle cx="408.0" cy="84.0" r="8" fill="transparent"/><circle cx="408.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 12.5 dB, 100%</title><circle cx="451.0" cy="84.0" r="8" fill="transparent"/><circle cx="451.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 15 dB, 100%</title><circle cx="494.0" cy="84.0" r="8" fill="transparent"/><circle cx="494.0" cy="84.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 17.5 dB, 50%</title><circle cx="537.0" cy="216.0" r="8" fill="transparent"/><circle cx="537.0" cy="216.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>GOMX-1 measured: 20 dB, 0%</title><circle cx="580.0" cy="348.0" r="8" fill="transparent"/><circle cx="580.0" cy="348.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<path d="M64.0,84.0 L107.0,84.0 L150.0,84.0 L193.0,84.0 L236.0,84.0 L279.0,84.6 L322.0,113.6 L365.0,176.8 L408.0,348.0 L451.0,348.0 L494.0,348.0 L537.0,348.0 L580.0,348.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<g><title>GOMX-1 predicted: -10 dB, 100%</title><circle cx="64.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: -7.5 dB, 100%</title><circle cx="107.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: -5 dB, 100%</title><circle cx="150.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: -2.5 dB, 100%</title><circle cx="193.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 0 dB, 100%</title><circle cx="236.0" cy="84.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 2.5 dB, 100%</title><circle cx="279.0" cy="84.6" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 5 dB, 89%</title><circle cx="322.0" cy="113.6" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 7.5 dB, 65%</title><circle cx="365.0" cy="176.8" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 10 dB, 0%</title><circle cx="408.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 12.5 dB, 0%</title><circle cx="451.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 15 dB, 0%</title><circle cx="494.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 17.5 dB, 0%</title><circle cx="537.0" cy="348.0" r="8" fill="transparent"/></g>
+<g><title>GOMX-1 predicted: 20 dB, 0%</title><circle cx="580.0" cy="348.0" r="8" fill="transparent"/></g>
+<rect x="64" y="61" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="80" y="70">AO-73 measured</text>
+<rect x="196.39999999999998" y="61" width="10" height="10" rx="2" fill="var(--s1)"/>
+<text x="212.39999999999998" y="70">AO-73 predicted</text>
+<rect x="335.4" y="61" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="351.4" y="70">GOMX-1 measured</text>
+<rect x="474.4" y="61" width="10" height="10" rx="2" fill="var(--s2)"/>
+<text x="490.4" y="70">GOMX-1 predicted</text>
+</svg>

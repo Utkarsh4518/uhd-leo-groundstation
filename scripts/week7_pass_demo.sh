@@ -10,14 +10,15 @@ KEY="$1"; SAT="$2"; PROF="$3"; RB="$4"; STEP="${5:-30}"; shift 5 || shift $#
 EXTRA=("$@")
 FS=480000
 IQ="$GS_ROOT/data/iq/$KEY.cf32"
-OUT="$GS_ROOT/results/week7/pass_${KEY}${TAG:+_$TAG}"; mkdir -p "$OUT"
+OUT="${OUT_DIR:-$GS_ROOT/results/week7}/pass_${KEY}${TAG:+_$TAG}"; mkdir -p "$OUT"
 TMP=$(mktemp -d)
 read -r T0 T1 EBN0_TCA < <(python3 -c "
 import csv; r=list(csv.DictReader(open('$PROF')))
 tca=min(r, key=lambda x: float(x['range_km']))
 print(r[0]['t_from_tca_s'], r[-1]['t_from_tca_s'], tca['ebn0_db'])")
 # SNR over the full 480 kHz band at TCA = Eb/N0 + 10log10(Rb/fs)
-SNR_TCA=$(python3 -c "import math; print(round($EBN0_TCA + 10*math.log10($RB/$FS), 2))")
+# MARGIN_DB (env): extra link margin on top of the budget, e.g. a bigger antenna
+SNR_TCA=$(python3 -c "import math; print(round($EBN0_TCA + ${MARGIN_DB:-0} + 10*math.log10($RB/$FS), 2))")
 echo "pass $T0..$T1 s, Eb/N0 at TCA $EBN0_TCA dB -> SNR over $FS Hz: $SNR_TCA dB"
 echo "t_s,doppler_hz,doppler_rate_hz_s,ebn0_db,frames" >"$OUT/decode.csv"
 t=$(python3 -c "import math; print(int(math.ceil($T0)))")

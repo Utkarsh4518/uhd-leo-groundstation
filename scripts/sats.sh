@@ -5,7 +5,7 @@
 #   noise the BPSK demodulator cannot re-lock before the frame starts
 #   (offline, 3 copies: gap 0/0.2 s -> 3 of 3 frames, 1-3 s -> 1 of 3).
 SATS=(
-  "ao73|AO-73|--mode ssb --f-carrier 1500|0.2"
+  "ao73|AO-73|--mode ssb --f-carrier 600|0.2"   # measured (tools/carrier_check.py): 1500 left the carrier at -899 Hz
   "au02|AU02|--mode fm --deviation 5000|1.0"
   "gomx_1|GOMX-1|--mode fm --deviation 5000|1.0"
   "ty_2|TY-2|--mode fm --deviation 7200|1.0"   # swept: 1500-2400 -> 0, 4800 -> 1, 7200 -> 3 of 3 frames

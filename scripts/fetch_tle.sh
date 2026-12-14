@@ -2,7 +2,7 @@
 # Fetch current TLEs from CelesTrak's GP service into config/tle/<NORAD>.tle.
 # Usage: fetch_tle.sh NORAD [NORAD ...]
 set -uo pipefail
-DIR="$HOME/groundstation/config/tle"; mkdir -p "$DIR"
+DIR="${TLE_DIR:-$HOME/groundstation/config/tle}"; mkdir -p "$DIR"   # TLE_DIR=... to keep older sets
 for id in "$@"; do
   out="$DIR/$id.tle"
   body=$(curl -sS --max-time 20 "https://celestrak.org/NORAD/elements/gp.php?CATNR=$id&FORMAT=TLE")

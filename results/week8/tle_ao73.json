@@ -1,0 +1,16 @@
+{
+ "profile": "results/week6/ao73.csv",
+ "freq_hz": 145935000.0,
+ "truth_tle_age_at_pass_days": 0.67,
+ "pred_tle_age_at_pass_days": -3.23,
+ "residual_doppler_hz": {
+  "max_abs": 12.1,
+  "rms": 4.4,
+  "at_tca": -12.0
+ },
+ "range_error_km": {
+  "max_abs": 1.983
+ },
+ "equivalent_timing_error_s": 0.27,
+ "doppler_rms_after_timing_fit_hz": 0.4
+}
