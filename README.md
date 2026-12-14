@@ -55,6 +55,7 @@ Plus the experiments built on top: a direct-send switch (+27% ceiling), per-pack
 - [Week 7](notes/week7.md): real-time C++ channel emulator: validation, 7.9× optimisation, decode across an emulated pass
 - [Week 8](notes/week8.md): decode success vs Eb/N0, Doppler, TLE age and interference; link-budget prediction vs measured passes (Milestone C)
 - [Week 10](notes/week10.md): CUDA mixer and RFI detector; pageable vs pinned vs zero-copy
+- [Week 12](notes/week12.md): live demo (`scripts/demo.sh`), a WSL clock fix, and one known unfixed simulator fault (stream restart)
 
 ## Repository layout
 | Path | What |

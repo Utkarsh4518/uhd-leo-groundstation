@@ -1,0 +1,7 @@
+# Week 12: wrap-up and demo
+
+Date: 2026-12-14. `scripts/demo.sh` is a five-step live demo (device discovery, 30.72 Msps from the C++ data plane, AU02 decoding through the emulated radio, an AO-73 pass point with and without Doppler correction). `DEMO_AUTO=1 bash scripts/demo.sh` runs it without pauses. Tested end to end: 0 drops, 477.6 kSps of 480 asked, 5 AU02 frames in 15 s, AO-73 0 frames raw and 1 corrected.
+
+## Two things found while testing the demo
+1. **The WSL wall clock steps.** It jumped back 1.37 s during a 60 s check (`time.time()` vs `time.monotonic()`). `tools/uhd_rx.py` timed itself with the wall clock, so its loop ran long and reported up to 520.9 kSps for a 480 kSps stream (the generator's own monotonic count was 480,002). The simulator's Python data plane paced with the same clock and stalled by the same amount. Both now use the monotonic clock. `tools/sweep.py`'s CPU sampler did too: **CPU percentages from the week 3–4 sweeps may be off in individual runs** (throughput came from `benchmark_rate`'s own count and is unaffected; week 5 used `perf stat`).
+2. **Restarting a stream crashes the simulator (not fixed).** A second stream command on the same open device raises `TypeError: 'NoneType' object is not subscriptable` in `begin_output` (it discards `downstream_capacity` after the first use), on both data planes. Each new UHD session works, which is why benchmarks and decodes never hit it. A fix also has to carry the flow-control counts and sequence number across streams.

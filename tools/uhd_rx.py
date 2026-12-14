@@ -96,8 +96,8 @@ def main():
     rx.issue_stream_cmd(cmd)
 
     total = overflows = errors = 0
-    t0 = time.time()
-    while not stop and (a.duration <= 0 or time.time() - t0 < a.duration):
+    t0 = time.monotonic()  # not time.time(): the WSL wall clock can step
+    while not stop and (a.duration <= 0 or time.monotonic() - t0 < a.duration):
         n = rx.recv(buf, md, 1.0)
         if md.error_code == uhd.types.RXMetadataErrorCode.overflow:
             overflows += 1
@@ -117,7 +117,7 @@ def main():
                 pending = pending[UDP_SAMPS:]
 
     rx.issue_stream_cmd(uhd.types.StreamCMD(uhd.types.StreamMode.stop_cont))
-    elapsed = time.time() - t0
+    elapsed = time.monotonic() - t0
     print(f"[uhd_rx] {total} samples in {elapsed:.1f} s = {total / elapsed / 1e3:.1f} kSps "
           f"(asked {actual / 1e3:.1f}); overflows {overflows}, errors {errors}", file=sys.stderr)
     if fout:

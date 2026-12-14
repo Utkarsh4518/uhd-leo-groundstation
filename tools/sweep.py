@@ -120,12 +120,12 @@ class CpuSampler(threading.Thread):
                     self.thread_ticks[name][key] = (first, tt)
 
     def run(self):
-        self.t0, self.c0 = time.time(), cpu_times()
+        self.t0, self.c0 = time.monotonic(), cpu_times()
         self.snap()  # baseline at stream start
         while not self.stop_ev.wait(0.2):
             self.snap()
         self.snap()
-        self.t1, self.c1 = time.time(), cpu_times()
+        self.t1, self.c1 = time.monotonic(), cpu_times()
 
     def result(self):
         wall = self.t1 - self.t0

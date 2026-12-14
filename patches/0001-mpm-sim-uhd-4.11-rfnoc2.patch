@@ -93,10 +93,17 @@ index 8a5583c..02e54de 100644
          while True:
              # This allows us to block on multiple sockets at the same time
 diff --git a/mpm/python/usrp_mpm/simulator/chdr_stream.py b/mpm/python/usrp_mpm/simulator/chdr_stream.py
-index 5a3f77a..997e45b 100644
+index 5a3f77a..6f8a42f 100644
 --- a/mpm/python/usrp_mpm/simulator/chdr_stream.py
 +++ b/mpm/python/usrp_mpm/simulator/chdr_stream.py
-@@ -207,46 +207,100 @@ class ChdrOutputStream:
+@@ -201,55 +201,109 @@ class ChdrOutputStream:
+             )
+         )
+         header = ChdrHeader()
+-        start_time = time.time()
++        start_time = time.monotonic()  # pacing: the wall clock can step (seen under WSL2)
+         next_send = start_time
+         header.dst_epid = self.stream_spec.dst_epid
          header.pkt_type = PacketType.DATA_NO_TS
  
          is_continuous = self.stream_spec.is_continuous
@@ -152,7 +159,8 @@ index 5a3f77a..997e45b 100644
              send_data = bytes(packet.serialize())  # Serialize before waiting
 +            t3 = clock()
  
-             delay = next_send - time.time()
+-            delay = next_send - time.time()
++            delay = next_send - time.monotonic()
              if delay > 0:
                  time.sleep(delay)
 -            next_send = next_send + self.stream_spec.seconds_per_packet()
@@ -205,7 +213,11 @@ index 5a3f77a..997e45b 100644
 +        )
  
          self.log.info("Stream Worker Done")
-         finish_time = time.time()
+-        finish_time = time.time()
++        finish_time = time.monotonic()
+         self.log.info(
+             "Actual Packet Rate was {} packets/sec".format(
+                 self.xfer.num_packets / (finish_time - start_time)
 @@ -262,8 +316,23 @@ class ChdrOutputStream:
          self.stop = True
  
