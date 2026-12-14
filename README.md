@@ -2,17 +2,12 @@
 
 Recorded cubesat telemetry is played into an emulated Ettus USRP and received through the real UHD 4.11 driver and gr-satellites. No radio is involved. The same setup is then used to measure where UHD's receive path spends its time, after moving the simulator's data plane from Python to C++ so that UHD is the limit and the emulator is not.
 
-```mermaid
-flowchart LR
-  R["Satellite recording<br/>(AO-73, AU02, GOMX-1, TY-2)"] --> IQ["audio_to_iq.py<br/>complex baseband, 480 kSps"]
-  IQ --> SIM
-  subgraph SIM["Emulated USRP E320 (patched UHD 4.11 MPM simulator)"]
-    CTRL["Python: discovery, management, control"]
-    GEN["C++ chdr_gen: CHDR data and flow control"]
-  end
-  SIM -- "CHDR / UDP :49153" --> UHD["UHD 4.11<br/>(benchmark_rate or uhd_rx.py)"]
-  UHD --> DDC["FIR, decimate by 10"] -- "UDP cf32" --> GRS["gr-satellites --iq"] --> F["Telemetry frames"]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+    <img src="docs/architecture-light.svg" width="880" alt="A satellite recording is converted to radio samples, then either received through an emulated USRP and UHD, or passed through a channel emulator, and decoded into telemetry frames">
+  </picture>
+</p>
 
 To replay the two satellite passes in a browser, download [`viz/leo_pass_sim.html`](viz/leo_pass_sim.html) and open it. It shows a waterfall, a sky plot, the decoded packets and an interfering tone. Rebuild it with `python3 tools/build_sim.py`.
 
@@ -77,6 +72,7 @@ The patch also carries the experiment switches: direct send (27% higher limit), 
 | `tools/` | measurement harness (`sweep.py`), UHD receiver (`uhd_rx.py`), IQ conversion, pass model, charts and checks |
 | `scripts/` | setup, build, run and every experiment |
 | `viz/` | the pass simulator page and its template |
+| `docs/` | the diagrams above |
 | `results/` | sweep CSVs and charts |
 | `notes/` | weekly write-ups |
 
