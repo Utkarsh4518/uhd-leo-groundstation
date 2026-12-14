@@ -28,6 +28,7 @@ flowchart LR
 | C++ channel emulator (`emu/`) | delay + Doppler + path loss + noise + RFI at **147 Msps on one core** (7.9× via SIMD mixer, vectorised delay, 8-lane vector noise); **2.3× real time at 61.44 Msps**; 12/12 validation tests |
 | Real recordings through an emulated pass | Raw Doppler: AO-73 (BPSK) decodes **7/48** points, GOMX-1 10/58. **Corrected with a 4-day-old TLE** (residual 1–12 Hz): AO-73 **48/48** |
 | **Link budget predicts pass outcomes** | P = measured decode-vs-Eb/N0 curve × measured Doppler window, per pass point: **100% point agreement** for AO-73, **within 2–3 decodes** for GOMX-1 |
+| GPU offload (RTX 5050, CUDA) | mix + FFT RFI detect at up to **1.6 Gsps**; at 4096-sample chunks only zero-copy keeps up with 61.44 Msps; copies are 89% of the pinned pipeline; ~10× less host CPU than doing detection on the CPU, but no gain for the mixer alone |
 | Decoder thresholds and interference | 90% frames at Eb/N0 **5.6 dB** (coded BPSK) vs **26.4 dB** (AFSK over FM). An in-band CW tone matches "interference = noise" within ~1 dB for BPSK; FM resists **~10 dB** more (capture effect) |
 
 ![Flame graph of UHD RX at 61.44 Msps](results/week5/plots/flame_rx_61msps.svg)
@@ -53,12 +54,14 @@ Plus the experiments built on top: a direct-send switch (+27% ceiling), per-pack
 - [Week 6](notes/week6.md): LEO pass model from real TLEs (AO-73, GOMX-1 over Hamburg): delay 2–11 ms, Doppler up to ±9.7 kHz at 87 Hz/s, link budget; cross-checked with Skyfield to 13 m / 0.12 Hz
 - [Week 7](notes/week7.md): real-time C++ channel emulator: validation, 7.9× optimisation, decode across an emulated pass
 - [Week 8](notes/week8.md): decode success vs Eb/N0, Doppler, TLE age and interference; link-budget prediction vs measured passes (Milestone C)
+- [Week 10](notes/week10.md): CUDA mixer and RFI detector; pageable vs pinned vs zero-copy
 
 ## Repository layout
 | Path | What |
 |---|---|
 | `gen/` | `chdr_gen`: C++ CHDR data-plane generator (UHD public `chdr_types`, `sendmmsg`, RFNoC flow control) |
 | `emu/` | `chanemu`: real-time LEO channel emulator (delay, Doppler, path loss, AWGN, RFI; AVX2) |
+| `gpu/` | `gpudsp`: CUDA Doppler mixer + cuFFT RFI detector, host-memory benchmark (needs `scripts/install_cuda_wsl.sh`) |
 | `sim/recording_source.py` | simulator sample source that plays an IQ recording |
 | `patches/` | changes to UHD 4.11.0.0's MPM simulator |
 | `tools/` | `sweep.py` (measurement harness), `uhd_rx.py` (UHD → UDP with a DDC), `audio_to_iq.py`, `plot_svg.py`, checks |
