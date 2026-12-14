@@ -18,4 +18,3 @@ for round in 1 2; do
   done
 done
 python3 tools/rx_breakdown.py results/week5/fcfreq_*_r* | cut -c1-25,186-
-echo FCFIX_DONE

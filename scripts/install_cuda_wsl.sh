@@ -17,4 +17,3 @@ apt-get install -y "$PKG"
 rm -rf "$TMP"
 ls -d /usr/local/cuda*
 /usr/local/cuda/bin/nvcc --version | tail -n 2
-echo CUDA_READY

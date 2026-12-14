@@ -19,4 +19,3 @@ for round in 1 2; do
     done
   done
 done
-echo WEEK5_PROFILES_DONE

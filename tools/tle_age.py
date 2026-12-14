@@ -16,7 +16,6 @@ doppler_hz replaced by the residual (truth - prediction), for chanemu.
 import argparse
 import csv
 import json
-import math
 import os
 import sys
 from datetime import datetime
@@ -25,7 +24,6 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leo_pass import C, STATION, geometry, load_tle  # noqa: E402
-from sgp4.api import jday  # noqa: E402
 
 
 def epoch_dt(sat):

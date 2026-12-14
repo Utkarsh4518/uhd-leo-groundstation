@@ -1,5 +1,5 @@
 diff --git a/host/lib/rfnoc/chdr_ctrl_endpoint.cpp b/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
-index 8c1a6c7..19e0e20 100644
+index 8c1a6c7..e35f2cc 100644
 --- a/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
 +++ b/host/lib/rfnoc/chdr_ctrl_endpoint.cpp
 @@ -12,7 +12,9 @@
@@ -20,7 +20,7 @@ index 8c1a6c7..19e0e20 100644
 +        // between empty polls instead of sleep_for(1 ns). A 1 ns sleep still
 +        // costs a full timer sleep/wake-up (~50-60 us with the default 50 us
 +        // timer slack), so the stock loop wakes ~17,000 times/s with no control
-+        // traffic (measured: 4.7% of a core, idle). A longer sleep trades
++        // traffic (measured: 5.4% of a core, idle). A longer sleep trades
 +        // wake-ups for up to T us of extra control-reply latency.
 +        // Blocking in poll() instead (get_recv_buff(T ms)) was tried and hangs
 +        // device init: the control link is shared with the management client

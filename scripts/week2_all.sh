@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Milestone A for every satellite: restart the simulator with each recording,
+# Live decode for every satellite: restart the simulator with each recording,
 # run the live chain, and compare every decoded frame with the frames
 # gr_satellites decodes from the original WAV.
 # Run with NO other simulator instance running.

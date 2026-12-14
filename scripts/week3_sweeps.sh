@@ -20,4 +20,3 @@ python3 tools/sweep.py --send-paths queue,direct --rates 30.72e6 \
 python3 tools/sweep.py --send-paths queue --rates 8e6 \
   --num-frames 16,32,64,128,512 --buff-sizes 212992,2500000,16777216 --duration 10 \
   --out $R/buffers.csv
-echo WEEK3_SWEEPS_DONE

@@ -21,7 +21,7 @@ chunks = sorted({k[1] for k in by})
 ymin, ymax = 10, 3000
 sx = lambda i: ML + (W - ML - MR) * (i + 0.5) / len(chunks)
 sy = lambda v: H - MB - (H - MT - MB) * (math.log10(v) - math.log10(ymin)) / (math.log10(ymax) - math.log10(ymin))
-out = svg_open("Zero-copy wins at small chunks; pinned catches up at large ones",
+out = svg_open("GPU pipeline throughput by host memory mode",
                "Send to GPU, Doppler mix, FFT detect, return: end-to-end Msps (log scale), median of 3")
 for v in (10, 30, 100, 300, 1000, 3000):
     out.append(f'<line class="grid" x1="{ML}" x2="{W - MR}" y1="{sy(v):.1f}" y2="{sy(v):.1f}"/>')

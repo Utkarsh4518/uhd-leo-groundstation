@@ -74,7 +74,7 @@ def predicted_rfi(e1_path, ebn0_ref, inrs):
 
 def main():
     os.makedirs(f"{R}/plots", exist_ok=True)
-    chart(f"{R}/plots/e1_ebn0.svg", "Coded BPSK needs ~21 dB less than AFSK over FM",
+    chart(f"{R}/plots/e1_ebn0.svg", "Decode rate vs Eb/N0",
           "Correct-frame rate vs Eb/N0, constant channel, 8 noisy trials per point (emulator + gr_satellites)",
           "Eb/N0 (dB)", "Frames decoded correctly (%)",
           [("AO-73, DBPSK 1200 + FEC", 1, rate(f"{R}/e1_ebn0_ao73.csv"), "line"),
@@ -82,14 +82,14 @@ def main():
           unit=" dB", y_range=(0, 100))
     ao = [(v / 1e3, y) for v, y in rate(f"{R}/e2_offset_ao73.csv")]
     go = [(v / 1e3, y) for v, y in rate(f"{R}/e2_offset_gomx1.csv", f"{R}/e2_offset_gomx1_fine.csv")]
-    chart(f"{R}/plots/e2_offset.svg", "Doppler tolerance: a lopsided BPSK window, a wide FM one",
+    chart(f"{R}/plots/e2_offset.svg", "Decode rate vs frequency offset",
           "Correct-frame rate vs constant frequency offset at ample SNR, 6-18 trials per point",
           "Frequency offset (kHz)", "Frames decoded correctly (%)",
           [("AO-73 (window -2.3 ... +1.4 kHz)", 1, ao, "line"),
            ("GOMX-1 (to +-7 kHz, dips near +-4.5 kHz)", 2, go, "line")],
           unit=" kHz", y_range=(0, 100))
     inr = [x for x, _ in rate(f"{R}/e4_rfi_inband_ao73.csv")]
-    chart(f"{R}/plots/e4_rfi.svg", "In-band tone: BPSK fails as predicted, FM resists ~10 dB longer",
+    chart(f"{R}/plots/e4_rfi.svg", "Decode rate vs in-band tone level",
           "In-band INR: tone vs noise in a bandwidth of the bit rate. Dashed: 'interference counts as noise'",
           "In-band INR (dB)", "Frames decoded correctly (%)",
           [("AO-73 measured", 1, rate(f"{R}/e4_rfi_inband_ao73.csv"), "line"),
@@ -98,9 +98,9 @@ def main():
            ("GOMX-1 predicted", 2, predicted_rfi(f"{R}/e1_ebn0_gomx1.csv", 32.4, inr), "dash")],
           unit=" dB", y_range=(0, 100), notes=("out-of-band tone:", "no effect to +20 dB"))
     for key, title, runs in (
-        ("ao73", "AO-73 pass: the prediction matches every point",
+        ("ao73", "AO-73 pass: predicted and measured decoding",
          [("raw", "raw", 1), ("tle", "TLE", 2)]),
-        ("gomx_1", "GOMX-1 pass (+6 dB margin): SNR-limited edges, predicted within 2-3 decodes",
+        ("gomx_1", "GOMX-1 pass (+6 dB margin): predicted and measured decoding",
          [("raw_m6", "raw", 1), ("tle_m6", "TLE", 2)])):
         series = []
         for tag, lab, slot in runs:

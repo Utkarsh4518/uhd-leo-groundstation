@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Week 1 "done when" check: UHD finds the simulated USRP and receives samples.
+# Week 1 check: UHD finds the simulated USRP and receives samples.
 # Start the simulator first (scripts/run_sim.sh) in another shell.
 source "$(dirname "$0")/env.sh"
 ARGS="type=e3xx,addr=127.0.0.1"

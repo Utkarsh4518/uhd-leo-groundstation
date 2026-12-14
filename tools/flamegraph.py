@@ -12,7 +12,7 @@ function, library, sample count and share.
 import argparse
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from xml.sax.saxutils import escape
 
 CATS = [  # (name, test on library path, slot)

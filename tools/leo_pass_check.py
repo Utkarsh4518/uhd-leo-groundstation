@@ -31,7 +31,7 @@ def main():
     utc = [datetime.fromisoformat(r["utc"].replace("Z", "+00:00")) for r in rows]
     t = ts.from_datetimes(utc)
     topo = diff.at(t)
-    alt, az, dist = topo.altaz()
+    alt, _, dist = topo.altaz()
     # range rate: Skyfield's own topocentric velocity projected on the line of sight
     pos = topo.position.m
     vel = topo.velocity.m_per_s

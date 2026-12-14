@@ -22,4 +22,3 @@ $S --key ao73 --sat AO-73 --rb 1200 --trials 6 --ebn0-ref 13.6 --fixed "--snr-re
    --vary "--rfi cw:50000:{inr}" --values=$INR --out $R/e4_rfi_outband_ao73.csv
 $S --key gomx_1 --sat GOMX-1 --rb 4800 --trials 12 --ebn0-ref 36 --fixed "--snr-ref-db {snr_ref}" \
    --vary "--const-doppler {v}" --values=$(seq -s, -6000 500 6000) --out $R/e2_offset_gomx1_fine.csv
-echo REDO_DONE

@@ -5,7 +5,7 @@
 // stream's parameters and it does the data plane: paced CHDR data packets
 // plus RFNoC stream flow control (it reads UHD's STRS replies itself).
 //
-// Socket trick: bind the simulator's port (49153) with SO_REUSEPORT and
+// Socket setup: bind the simulator's port (49153) with SO_REUSEPORT and
 // connect() to UHD's data socket. UHD then sees data from the same
 // address/port as before, and the kernel delivers UHD's STRS replies (sent
 // from that data socket) to this connected socket in preference to the

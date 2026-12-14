@@ -22,7 +22,7 @@ def chunk_med(k, key):
 
 chunks = sorted({k[2] for k in by if k[0] == "int"})
 mems = ("pageable", "pinned", "mapped")
-print("End-to-end throughput, Msps (min–max)\n")
+print("End-to-end throughput, Msps (min-max)\n")
 print("| Chunk (samples) | " + " | ".join(mems) + " |")
 print("|---|" + "---|" * 3)
 for c in chunks:
@@ -30,7 +30,7 @@ for c in chunks:
     for m in mems:
         k = ("int", m, c)
         v = [x["end_to_end_msps"] for x in by[k]]
-        cells.append(f"{statistics.median(v):,.0f} ({min(v):,.0f}–{max(v):,.0f})")
+        cells.append(f"{statistics.median(v):,.0f} ({min(v):,.0f}-{max(v):,.0f})")
     print(f"| {c:,} | " + " | ".join(cells) + " |")
 
 print("\nCPU time of the host thread, ns per sample\n")

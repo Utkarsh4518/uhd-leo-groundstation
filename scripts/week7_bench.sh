@@ -30,4 +30,3 @@ for b in 256 1024 16384 65536; do run "block${b}_480k" 480000 "$b" simd --rfi cw
 # Doppler-only cost, SIMD vs sincos (no delay/gain/noise/RFI)
 run dopp_only_simd   480000 4096 simd   --no-delay --no-gain
 run dopp_only_sincos 480000 4096 sincos --no-delay --no-gain
-echo BENCH_DONE

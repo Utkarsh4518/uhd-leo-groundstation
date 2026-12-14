@@ -20,6 +20,6 @@ for k, fs in (("480k", 480e3), ("61M", 61.44e6)):
         tp = statistics.median(x["throughput_msps"] for x in s)
         base = base or tp
         ns = [statistics.median(x["ns_per_sample"][st] for x in s) for st in STAGES]
-        print(f"| {tag.rsplit('_', 1)[0]} | {tp:.1f} ({min(x['throughput_msps'] for x in s):.1f}–"
+        print(f"| {tag.rsplit('_', 1)[0]} | {tp:.1f} ({min(x['throughput_msps'] for x in s):.1f}-"
               f"{max(x['throughput_msps'] for x in s):.1f}), {tp / base:.1f}× | {tp * 1e6 / fs:.2f} | "
               f"{100 / tp:.2f} | " + " | ".join(f"{v:.2f}" for v in ns) + " |")

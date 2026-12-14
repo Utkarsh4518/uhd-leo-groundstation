@@ -27,4 +27,3 @@ for fs in 480000 61.44e6; do
   run "3_plus_block_delay_$k" "$fs" "$rfi" --mixer simd  --delay-mode block --noise scalar
   run "4_plus_simd_noise_$k" "$fs" "$rfi" --mixer simd   --delay-mode block --noise simd
 done
-echo BENCH_OPT_DONE

@@ -12,7 +12,8 @@ $S --key ao73 --sat AO-73 --rb 1200 --trials 6 --ebn0-ref 30 --fixed "--snr-ref-
    --vary "--const-doppler {v}" --values=$(seq -s, -3000 250 3000) --out $R/e2_offset_ao73.csv
 $S --key gomx_1 --sat GOMX-1 --rb 4800 --trials 6 --ebn0-ref 36 --fixed "--snr-ref-db {snr_ref}" \
    --vary "--const-doppler {v}" --values=$(seq -s, -12000 1000 12000) --out $R/e2_offset_gomx1.csv
-# E4: thresholds (90%) from E1: AO-73 7.6 dB, GOMX-1 26.4 dB -> run at +6 dB margin
+# E4: run at Eb/N0 13.6 dB (AO-73) and 32.4 dB (GOMX-1), 6 dB above the thresholds
+# measured at the time. The AO-73 threshold became 5.6 dB after the carrier fix.
 INR=$(seq -s, -10 2.5 20)
 $S --key ao73 --sat AO-73 --rb 1200 --trials 6 --ebn0-ref 13.6 --fixed "--snr-ref-db {snr_ref}" \
    --vary "--rfi cw:300:{inr}" --values=$INR --out $R/e4_rfi_inband_ao73.csv
@@ -22,4 +23,3 @@ $S --key gomx_1 --sat GOMX-1 --rb 4800 --trials 6 --ebn0-ref 32.4 --fixed "--snr
    --vary "--rfi cw:3000:{inr}" --values=$INR --out $R/e4_rfi_inband_gomx1.csv
 $S --key gomx_1 --sat GOMX-1 --rb 4800 --trials 6 --ebn0-ref 32.4 --fixed "--snr-ref-db {snr_ref}" \
    --vary "--rfi cw:60000:{inr}" --values=$INR --out $R/e4_rfi_outband_gomx1.csv
-echo OFFSET_RFI_DONE

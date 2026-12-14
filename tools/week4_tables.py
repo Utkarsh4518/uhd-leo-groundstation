@@ -18,7 +18,7 @@ def m(xs):
 
 
 def lo_hi(xs):
-    return f"{min(xs):.0f}–{max(xs):.0f}"
+    return f"{min(xs):.0f}-{max(xs):.0f}"
 
 
 def losses(r):
@@ -63,7 +63,7 @@ for fmt in ("fc32", "sc16"):
 # 3. buffers
 print()
 b = rows("buffers.csv")
-print(f"buffers: {len(b)} runs at 61.44 Msps, received {min(float(r['achieved_sps']) for r in b) / 1e6:.2f}–"
+print(f"buffers: {len(b)} runs at 61.44 Msps, received {min(float(r['achieved_sps']) for r in b) / 1e6:.2f}-"
       f"{max(float(r['achieved_sps']) for r in b) / 1e6:.2f} Msps, losses {sum(losses(r) for r in b)}")
 
 # 4. generator per-packet stages

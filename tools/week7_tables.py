@@ -31,7 +31,7 @@ for tag in ("full_simd_480k", "full_sincos_480k", "full_simd_61M", "full_sincos_
     rt = m(tag, "realtime_factor")[0]
     cpm = m(tag, "cpu_pct_per_msps")[0]
     ns = {k: m(tag, "ns_per_sample", k)[0] for k in ("delay", "doppler", "gain", "noise", "rfi")}
-    print(f"| {tag} | {tp[0]:.1f} ({tp[1]:.1f}–{tp[2]:.1f}) | {rt:,.0f} | {cpm:.2f} | "
+    print(f"| {tag} | {tp[0]:.1f} ({tp[1]:.1f}-{tp[2]:.1f}) | {rt:,.0f} | {cpm:.2f} | "
           + " | ".join(f"{ns[k]:.2f}" for k in ("delay", "doppler", "gain", "noise", "rfi")) + " |")
 
 print()

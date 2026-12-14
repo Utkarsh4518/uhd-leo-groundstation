@@ -21,4 +21,3 @@ $P --label "GOMX-1 raw +6 dB" --margin-db 6 --decode $E/pass_gomx_1_raw_m6/decod
    --e2 $E/e2_offset_gomx1.csv $E/e2_offset_gomx1_fine.csv
 $P --label "GOMX-1 TLE-corrected +6 dB" --margin-db 6 --decode $E/pass_gomx_1_tle_m6/decode.csv --e1 $E/e1_ebn0_gomx1.csv \
    --e2 $E/e2_offset_gomx1.csv $E/e2_offset_gomx1_fine.csv
-echo PASS_COMPARE_DONE

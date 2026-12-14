@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Dependency-free SVG charts for the week-3 results (no matplotlib on this box).
+"""Dependency-free SVG charts for the week-3 results (no matplotlib needed).
 
   plot_svg.py rate    results/week3/rate_sendpath.csv  results/week3/rate.svg
   plot_svg.py cpu     results/week3/rate_sendpath.csv  results/week3/cpu.svg
   plot_svg.py stages  results/week3/rate_sendpath.csv  results/week3/stages.svg
   plot_svg.py frames  results/week3/frame_size.csv     results/week3/frames.svg
 
-Charts follow one system: categorical slots in fixed order (validated light and
-dark with the dataviz validator), 2 px lines, 8 px markers, hairline grid,
-one y-axis, legend plus direct labels, native <title> hover tooltips, and a
-prefers-color-scheme dark variant inside the SVG.
+Charts use a fixed colour order, direct labels, hover tooltips and a dark-mode
+variant inside the SVG.
 """
 import csv
 import statistics
@@ -232,7 +230,7 @@ def frames_chart(rows, out_path):
     ymax = max(statistics.mean(v) for d in acc.values() for v in d.values())
     yt = nice_ticks(ymax)
     sy = lambda v: H - MB - (H - MT - MB) * v / yt[-1]
-    out = svg_open("recv_frame_size has no effect: UHD caps frames at 1500 B on a 1 GbE link",
+    out = svg_open("Rate vs recv_frame_size (UHD caps frames at 1500 B on 1 GbE)",
                    "Achieved rate at 30.72 Msps requested vs recv_frame_size; payload stayed 1456-1484 B (mean of successful runs)")
     out += axes([], yt, lambda v: 0, sy, "recv_frame_size (bytes)", "Achieved (Msps)")
     gw = (W - ML - MR) / len(sizes)
@@ -264,7 +262,7 @@ def main():
     kind, src, dst = sys.argv[1:4]
     rows = load(src)
     if kind == "rate":
-        line_chart(rows, "achieved_sps", 1e-6, "The simulator tops out around 8.5 Msps; direct send lifts it",
+        line_chart(rows, "achieved_sps", 1e-6, "Received vs requested rate, Python simulator",
                    "Received rate vs requested, benchmark_rate against the UHD 4.11 MPM simulator (mean of 2 runs)",
                    "Received (Msps)", True, "Msps", dst)
     elif kind == "cpu":
@@ -278,7 +276,7 @@ def main():
     elif kind == "uhdcpu":  # week 4: series = generator batch size
         for r in rows:
             r["send_path"] = f"b{int(float(r['gen_batch']))}"
-        line_chart(rows, "cpu_bench_pct", 1.0, "UHD's receive cost depends on how packets arrive",
+        line_chart(rows, "cpu_bench_pct", 1.0, "UHD CPU vs rate, sender batch 1 and 8",
                    "UHD + benchmark_rate CPU vs rate, C++ data plane, all runs lossless (mean of 3 runs)",
                    "CPU (% of one core)", False, "%", dst)
     elif kind == "ceiling":

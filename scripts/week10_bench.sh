@@ -19,4 +19,3 @@ for r in 1 2 3; do
   echo "{\"repeat\": $r, \"stats\": $s}" >>"$J"
 done
 nvidia-smi --query-gpu=name,driver_version,clocks.max.sm,power.limit --format=csv,noheader >"$OUT/gpu.txt" 2>/dev/null || true
-echo BENCH_DONE

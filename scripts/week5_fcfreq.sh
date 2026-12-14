@@ -18,4 +18,3 @@ for round in 1 2; do
       | python3 -c "import json,sys; g=json.loads(sys.stdin.read().split(': ',1)[1]); print(f'    one STRS per {g[\"packets\"]/max(g[\"strs\"],1):.1f} packets')"
   done
 done
-echo FCFREQ_DONE

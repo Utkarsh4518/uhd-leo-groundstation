@@ -26,4 +26,3 @@ done
 python3 tools/sweep.py --send-paths cpp --gen-batches 8 --rates 61.44e6 \
   --num-frames 32,512 --buff-sizes 212992,2500000,16777216 --repeats 2 --duration 10 \
   --out $R/buffers.csv
-echo WEEK4_SWEEPS_DONE

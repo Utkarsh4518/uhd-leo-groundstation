@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Week 2, Milestone A: live chain
+# Week 2: live chain
 #   recording -> MPM simulator (emulated E320) -> CHDR/UDP -> UHD 4.11
 #   -> tools/uhd_rx.py -> UDP (cf32) -> gr_satellites --udp --udp_raw --iq
 # The simulator must already be running with data/iq/<key>.ini:
