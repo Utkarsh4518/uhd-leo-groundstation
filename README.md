@@ -14,6 +14,8 @@ flowchart LR
   UHD --> DDC["FIR + decimate ÷10"] -- "UDP cf32" --> GRS["gr-satellites --iq"] --> F["Telemetry frames"]
 ```
 
+**Simulator:** open [`viz/leo_pass_sim.html`](viz/leo_pass_sim.html) in a browser (download it first) to replay both passes: waterfall, sky plot, decoded packets and an interfering tone. Rebuild with `python3 tools/build_sim.py`.
+
 ## Results (WSL2 on an i7-14650HX; indicative, native-Linux rerun planned)
 | | |
 |---|---|

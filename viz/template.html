@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEO pass simulator</title>
+<meta name="claude:search" content="Interactive replay of two cubesat passes over Hamburg: a waterfall of the signal through an emulated channel, a sky plot, which telemetry packets decode, and what an interfering tone does. A satellite ground station simulator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: control strip, then waterfall with a sky-plot column, then the decode record */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#14212e; --muted:#5b6b7b; --line:#d5dde5;
+  --accent:#1c63c9; --good:#14845a; --bad:#b4443a; --window:#c26a06;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151c; --panel:#171f28; --ink:#e4ebf2; --muted:#93a3b3; --line:#2b3744;
+    --accent:#6aa8ff; --good:#48c794; --bad:#ef8377; --window:#f0a23a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151c; --panel:#171f28; --ink:#e4ebf2; --muted:#93a3b3; --line:#2b3744;
+  --accent:#6aa8ff; --good:#48c794; --bad:#ef8377; --window:#f0a23a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:26px;font-weight:600;margin:0 0 2px;text-wrap:balance}
+h2{font-size:14px;font-weight:600;margin:0 0 10px}
+p{margin:0}
+.lead{color:var(--muted);max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:18px 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;border-radius:0}
+button,select{font:500 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#play{min-width:86px}
+.scrub{flex:1 1 100%;display:flex;gap:14px;align-items:center}
+.scrub input{flex:1;accent-color:var(--accent)}
+.clock{font:500 14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+canvas{display:block;width:100%}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0}
+dt{font-size:12px;color:var(--muted)}
+dd{margin:0;font:500 17px var(--mono);font-variant-numeric:tabular-nums}
+.status{display:inline-block;margin-top:10px;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid currentColor}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.below{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+.count{font:600 22px var(--mono)}
+.packet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.packet table{border-collapse:collapse;font-size:13px;width:100%}
+.packet td{padding:3px 0;border-bottom:1px solid var(--line)}
+.packet td:last-child{text-align:right;font-family:var(--mono)}
+.hex{font:12px/1.7 var(--mono);color:var(--muted);word-spacing:4px;overflow-wrap:anywhere}
+.notes{margin-top:14px;color:var(--muted);font-size:13px;max-width:80ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.big{font:600 34px var(--mono);font-variant-numeric:tabular-nums}
+.pair{display:flex;flex-wrap:wrap;gap:28px;margin:12px 0}
+[hidden]{display:none!important}
+@media (max-width:880px){.grid,.packet{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>LEO pass simulator</h1>
+  <p class="lead">Real cubesat recordings replayed through an emulated satellite channel, as a ground station in Hamburg would have received them on 10 December 2026.</p>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-pass" aria-pressed="true">Pass</button><button id="v-rfi" aria-pressed="false">Interference</button>
+    </div>
+    <div class="seg" role="group" aria-label="Satellite">
+      <button id="s-ao73" aria-pressed="true">AO-73, 145.9 MHz</button><button id="s-gomx1" aria-pressed="false">GOMX-1, 437.25 MHz</button>
+    </div>
+    <div class="seg pass-only" role="group" aria-label="Doppler correction">
+      <button id="m-raw" aria-pressed="true">No Doppler correction</button><button id="m-fixed" aria-pressed="false">Corrected, 4-day-old orbit</button>
+    </div>
+    <button id="play" class="pass-only">Play</button>
+    <select id="speed" class="pass-only" aria-label="Playback speed">
+      <option value="10">10× speed</option><option value="30" selected>30× speed</option><option value="60">60× speed</option>
+    </select>
+    <div class="scrub pass-only">
+      <input id="time" type="range" step="1" aria-label="Time in the pass">
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
+
+  <section id="pass">
+    <div class="grid">
+      <div class="panel">
+        <h2>Signal at the receiver</h2>
+        <canvas id="water" role="img" aria-label="Waterfall of signal frequency over time"></canvas>
+        <div class="key"><span><i style="background:#fff;border:1px solid var(--muted)"></i>carrier</span><span><i style="background:var(--window)"></i>the decoder works while the carrier is between the dashed lines</span><span>time runs downward; brighter is stronger</span></div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h2>Sky over Hamburg</h2>
+          <svg id="sky" viewBox="-120 -120 240 240" width="100%" role="img" aria-label="Sky plot of the satellite's path"></svg>
+        </div>
+        <div class="panel">
+          <h2 id="satname"></h2>
+          <dl>
+            <div><dt>Elevation</dt><dd id="r-el"></dd></div><div><dt>Range</dt><dd id="r-range"></dd></div>
+            <div><dt>Doppler left</dt><dd id="r-dop"></dd></div><div><dt>One-way delay</dt><dd id="r-delay"></dd></div>
+            <div><dt>Eb/N0</dt><dd id="r-ebn0"></dd></div><div><dt>Needed (90%)</dt><dd id="r-need"></dd></div>
+          </dl>
+          <span class="status" id="r-status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="below">
+      <div class="panel">
+        <h2>Packets: one trial every 15 seconds</h2>
+        <p><span class="count" id="count"></span> <span style="color:var(--muted)">decoded so far</span></p>
+        <canvas id="strip" role="img" aria-label="Which packets decoded"></canvas>
+        <div class="key"><span><i style="background:var(--good)"></i>decoded</span><span><i style="background:var(--bad)"></i>lost</span><span><i style="background:var(--accent)"></i>line: predicted chance from the link budget</span></div>
+      </div>
+      <div class="panel">
+        <h2 id="pk-title">Last packet received</h2>
+        <div class="packet"><table id="pk-fields"></table><div><p class="hex" id="pk-hex"></p></div></div>
+      </div>
+    </div>
+    <p class="notes" id="pass-note"></p>
+  </section>
+
+  <section id="rfi" hidden>
+    <div class="panel">
+      <h2>One interfering tone inside the signal</h2>
+      <canvas id="spec" role="img" aria-label="Spectrum with an interfering tone"></canvas>
+      <div class="scrub" style="margin-top:12px"><label for="inr">Tone strength</label><input id="inr" type="range" min="0" step="1"><span class="clock" id="inr-v"></span></div>
+      <div class="pair">
+        <div><div class="big" id="m-rate"></div><div style="color:var(--muted)">packets decoded in the trials</div></div>
+        <div><div class="big" id="p-rate" style="color:var(--muted)"></div><div style="color:var(--muted)">predicted if the tone were just noise</div></div>
+      </div>
+      <canvas id="rfichart" role="img" aria-label="Decode rate against interference strength"></canvas>
+      <div class="key"><span><i style="background:var(--accent)"></i>measured</span><span><i style="background:var(--muted)"></i>dashed: predicted</span></div>
+    </div>
+    <p class="notes" id="rfi-note"></p>
+  </section>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const st = { sat: "ao73", mode: "raw", view: "pass", t: 0, playing: false, inr: 4, last: 0 };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const S = () => D.sats[st.sat];
+const geoIndex = () => { const t = S().geo.t; let lo = 0, hi = t.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (t[m] <= st.t) lo = m; else hi = m - 1; } return lo; };
+const mmss = s => { const a = Math.abs(Math.round(s)); return (s < 0 ? "−" : "+") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); };
+
+/* ---------- waterfall images ---------- */
+const STOPS = [[0,[12,16,38]],[0.25,[40,52,110]],[0.5,[30,125,140]],[0.75,[110,190,105]],[1,[250,232,90]]];
+const LUT = Array.from({length: 256}, (_, i) => { const x = i / 255; let k = 1; while (STOPS[k][0] < x) k++; const [a, ca] = STOPS[k - 1], [b, cb] = STOPS[k], f = (x - a) / (b - a); return ca.map((c, j) => Math.round(c + f * (cb[j] - c))); });
+const imgs = {};
+function image(sat, mode) {
+  const key = sat + mode;
+  if (imgs[key]) return imgs[key];
+  const w = D.sats[sat].water[mode], raw = atob(w.data), c = document.createElement("canvas");
+  c.width = w.w; c.height = w.h;
+  const x = c.getContext("2d"), im = x.createImageData(w.w, w.h);
+  for (let i = 0; i < raw.length; i++) { const col = LUT[raw.charCodeAt(i)]; im.data.set([col[0], col[1], col[2], 255], i * 4); }
+  x.putImageData(im, 0, 0);
+  return imgs[key] = c;
+}
+function fit(cv, h) {
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth;
+  cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + "px";
+  const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h);
+  x.font = "11px " + css("--mono"); return [x, w, h];
+}
+
+function drawWater() {
+  const [x, W, H] = fit($("water"), 470), s = S(), w = s.water[st.mode];
+  const L = 46, R = 4, T = 4, B = 36, pw = W - L - R, ph = H - T - B;
+  const span = D.span, t0 = w.t0, t1 = w.t0 + w.dt * w.h;
+  const X = f => L + (f + span) / (2 * span) * pw, Y = t => T + (t - t0) / (t1 - t0) * ph;
+  x.imageSmoothingEnabled = true; x.drawImage(image(st.sat, st.mode), L, T, pw, ph);
+  const yn = Math.min(T + ph, Math.max(T, Y(st.t)));
+  x.fillStyle = "rgba(8,12,24,0.62)"; x.fillRect(L, yn, pw, T + ph - yn);
+  x.strokeStyle = css("--window"); x.lineWidth = 1.5; x.setLineDash([6, 4]);
+  for (const f of s.window) { x.beginPath(); x.moveTo(X(f), T); x.lineTo(X(f), T + ph); x.stroke(); }
+  x.setLineDash([]);
+  const g = s.geo; x.strokeStyle = "#ffffff"; x.lineWidth = 1.5; x.beginPath();
+  g.t.forEach((t, i) => { const px = X(g[st.mode][i]), py = Y(t); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  x.strokeStyle = "#ffffff"; x.beginPath(); x.moveTo(L, yn); x.lineTo(L + pw, yn); x.stroke();
+  x.fillStyle = css("--muted"); x.textAlign = "center";
+  for (let f = -15000; f <= 15000; f += 5000) x.fillText((f / 1000) + (f === 0 ? " kHz" : ""), X(f), H - 20);
+  x.fillText("frequency relative to the nominal carrier", L + pw / 2, H - 4);
+  x.textAlign = "right";
+  for (let t = Math.ceil(t0 / 120) * 120; t <= t1; t += 120) x.fillText((t > 0 ? "+" : "") + t / 60 + " min", L - 6, Y(t) + 4);
+}
+
+function drawSky() {
+  const g = S().geo, i = geoIndex();
+  const P = (az, el) => { const r = (90 - Math.max(el, 0)) / 90 * 100, a = az * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
+  const path = (a, b) => g.t.slice(a, b).map((_, k) => { const [px, py] = P(g.az[a + k], g.el[a + k]); return (k ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1); }).join("");
+  const [cx, cy] = P(g.az[i], g.el[i]);
+  const ring = [0, 30, 60].map(e => `<circle r="${(90 - e) / 90 * 100}" fill="none" stroke="var(--line)"/>` + (e ? `<text x="3" y="${-(90 - e) / 90 * 100 + 11}" fill="var(--muted)" font-size="9">${e}°</text>` : "")).join("");
+  $("sky").innerHTML = ring + `<line x1="-100" x2="100" y1="0" y2="0" stroke="var(--line)"/><line y1="-100" y2="100" x1="0" x2="0" stroke="var(--line)"/>` +
+    [["N", 0, -106], ["E", 110, 4], ["S", 0, 116], ["W", -110, 4]].map(([n, a, b]) => `<text x="${a}" y="${b}" text-anchor="middle" font-size="11" fill="var(--muted)">${n}</text>`).join("") +
+    `<path d="${path(0, g.t.length)}" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/><path d="${path(0, i + 1)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`;
+}
+
+function drawStrip() {
+  const [x, W, H] = fit($("strip"), 96), s = S(), ds = s.decodes[st.mode], g = s.geo;
+  const t0 = g.t[0], t1 = g.t[g.t.length - 1], X = t => (t - t0) / (t1 - t0) * (W - 4) + 2, cw = Math.max(2, 15 / (t1 - t0) * (W - 4) - 2);
+  for (const d of ds) {
+    const done = d.t <= st.t;
+    x.globalAlpha = done ? 1 : 0.22;
+    x.fillStyle = d.ok ? css("--good") : css("--bad");
+    x.fillRect(X(d.t), d.ok ? 52 : 68, cw, d.ok ? 34 : 18);
+  }
+  x.globalAlpha = 1;
+  x.strokeStyle = css("--accent"); x.lineWidth = 2; x.beginPath();
+  ds.forEach((d, i) => { const px = X(d.t) + cw / 2, py = 44 - d.p * 40; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  x.strokeStyle = css("--ink"); x.lineWidth = 1; x.beginPath(); x.moveTo(X(st.t), 0); x.lineTo(X(st.t), 86); x.stroke();
+  x.fillStyle = css("--muted"); x.textAlign = "left"; x.fillText("rise", 2, 96); x.textAlign = "right"; x.fillText("set", W - 2, 96);
+}
+
+function readouts() {
+  const s = S(), g = s.geo, i = geoIndex(), dop = g[st.mode][i], eb = g.ebn0[i];
+  $("satname").textContent = s.name;
+  $("r-el").textContent = g.el[i].toFixed(1) + "°";
+  $("r-range").textContent = Math.round(g.range[i]) + " km";
+  $("r-dop").textContent = Math.abs(dop) < 100 ? (Math.round(dop) || 0) + " Hz" : (dop / 1000).toFixed(2) + " kHz";
+  $("r-delay").textContent = g.delay[i].toFixed(2) + " ms";
+  $("r-ebn0").textContent = eb.toFixed(1) + " dB";
+  $("r-need").textContent = s.need + " dB";
+  const inWin = dop >= s.window[0] && dop <= s.window[1], strong = eb >= s.need;
+  const el = $("r-status");
+  el.textContent = !inWin ? "Outside the decoder's frequency window" : !strong ? "Signal too weak for reliable decoding" : "Decodable";
+  el.className = "status " + (inWin && strong ? "ok" : "no");
+  $("clock").textContent = mmss(st.t) + "  " + g.utc[i] + " UTC";
+
+  const ds = s.decodes[st.mode], done = ds.filter(d => d.t <= st.t), got = done.filter(d => d.ok);
+  $("count").textContent = got.length + " of " + ds.length;
+  const last = got[got.length - 1];
+  $("pk-title").textContent = last ? "Last packet received, " + mmss(last.t) + " from closest approach" : "No packet received yet";
+  $("pk-fields").innerHTML = last ? s.packet.fields.map(f => `<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join("") : "";
+  $("pk-hex").textContent = last ? s.packet.hex.join(" ") + (s.packet.bytes > s.packet.hex.length ? " … (" + s.packet.bytes + " bytes)" : "") : "";
+  $("pass-note").textContent = s.mod + ". Time is measured from closest approach. " +
+    (s.margin ? "This pass includes " + s.margin + " dB of extra antenna gain: with the assumed station alone, GOMX-1 is too weak to decode. " : "") +
+    "The recording is demodulated audio turned back into radio form, so the glow around the carrier includes the original receiver's noise. Each packet trial is the same recorded packet sent through the channel at that moment, so its contents repeat. The link budget uses assumed, not measured, station values.";
+}
+
+function drawSpec() {
+  const s = S(), r = s.rfi, k = st.inr;
+  const [x, W, H] = fit($("spec"), 260), L = 40, B = 28, pw = W - L - 6, ph = H - B - 6;
+  const data = r.spectra[k], lo = -8, hi = 45;
+  const X = i => L + i / (data.length - 1) * pw, Y = v => 6 + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * ph;
+  x.strokeStyle = css("--line"); x.fillStyle = css("--muted"); x.textAlign = "right";
+  for (let v = 0; v <= 40; v += 10) { x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(L + pw, Y(v)); x.stroke(); x.fillText(v + " dB", L - 6, Y(v) + 4); }
+  x.strokeStyle = css("--accent"); x.lineWidth = 1.5; x.beginPath();
+  data.forEach((v, i) => i ? x.lineTo(X(i), Y(v)) : x.moveTo(X(i), Y(v))); x.stroke();
+  const fx = f => L + (f + D.span) / (2 * D.span) * pw;
+  x.fillStyle = css("--window"); x.textAlign = "left"; x.fillText("tone", fx(r.tone) + 5, 16);
+  x.fillStyle = css("--muted"); x.textAlign = "center";
+  for (let f = -15000; f <= 15000; f += 5000) x.fillText((f / 1000) + (f === 0 ? " kHz" : ""), fx(f), H - 10);
+
+  $("inr-v").textContent = (r.inr[k] > 0 ? "+" : "") + r.inr[k] + " dB vs noise";
+  $("m-rate").textContent = Math.round(r.measured[k] * 100) + "%";
+  $("m-rate").className = "big " + (r.measured[k] >= 0.5 ? "ok" : "no");
+  $("p-rate").textContent = Math.round(r.predicted[k] * 100) + "%";
+
+  const [y, w2, h2] = fit($("rfichart"), 200), l = 40, b = 26, w = w2 - l - 10, h = h2 - b - 8;
+  const a = r.inr[0], z = r.inr[r.inr.length - 1], XX = v => l + (v - a) / (z - a) * w, YY = p => 8 + (1 - p) * h;
+  y.strokeStyle = css("--line"); y.fillStyle = css("--muted"); y.textAlign = "right";
+  for (const p of [0, 0.5, 1]) { y.beginPath(); y.moveTo(l, YY(p)); y.lineTo(l + w, YY(p)); y.stroke(); y.fillText(p * 100 + "%", l - 6, YY(p) + 4); }
+  y.textAlign = "center"; for (let v = -10; v <= 20; v += 5) y.fillText((v > 0 ? "+" : "") + v, XX(v), h2 - 10);
+  const line = (vals, col, dash) => { y.strokeStyle = col; y.lineWidth = 2; y.setLineDash(dash); y.beginPath(); vals.forEach((p, i) => i ? y.lineTo(XX(r.inr[i]), YY(p)) : y.moveTo(XX(r.inr[i]), YY(p))); y.stroke(); y.setLineDash([]); };
+  line(r.predicted, css("--muted"), [5, 4]); line(r.measured, css("--accent"), []);
+  y.fillStyle = css("--accent"); y.beginPath(); y.arc(XX(r.inr[k]), YY(r.measured[k]), 5, 0, 7); y.fill();
+  $("rfi-note").textContent = st.sat === "ao73"
+    ? "AO-73's decoder treats the tone much like extra noise: it fails close to where the noise-only prediction says it should."
+    : "GOMX-1 rides on FM, where the stronger signal suppresses the weaker one (the capture effect), so it survives a tone about 10 dB stronger than the noise-only prediction.";
+}
+
+function render() {
+  if (st.view === "pass") { drawWater(); drawSky(); drawStrip(); readouts(); $("time").value = st.t; }
+  else drawSpec();
+}
+function setRange() { const g = S().geo; $("time").min = g.t[0]; $("time").max = g.t[g.t.length - 1]; st.t = Math.max(g.t[0], Math.min(g.t[g.t.length - 1], st.t)); $("inr").max = S().rfi.inr.length - 1; $("inr").value = st.inr; }
+function press(ids, on) { ids.forEach(id => $(id).setAttribute("aria-pressed", String(id === on))); }
+function setPlaying(p) { st.playing = p; $("play").textContent = p ? "Pause" : "Play"; if (p) { const g = S().geo; if (st.t >= g.t[g.t.length - 1]) st.t = g.t[0]; st.last = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) {
+  if (!st.playing) return;
+  const g = S().geo, end = g.t[g.t.length - 1];
+  st.t += (now - st.last) / 1000 * Number($("speed").value); st.last = now;
+  if (st.t >= end) { st.t = end; setPlaying(false); }
+  render();
+  if (st.playing) requestAnimationFrame(tick);
+}
+for (const id of ["ao73", "gomx1"]) $("s-" + id).onclick = () => { st.sat = id; press(["s-ao73", "s-gomx1"], "s-" + id); setRange(); render(); };
+for (const m of ["raw", "fixed"]) $("m-" + m).onclick = () => { st.mode = m; press(["m-raw", "m-fixed"], "m-" + m); render(); };
+function view(v) {
+  st.view = v; press(["v-pass", "v-rfi"], "v-" + v); if (v === "rfi") setPlaying(false);
+  $("pass").hidden = v !== "pass"; $("rfi").hidden = v !== "rfi";
+  document.querySelectorAll(".pass-only").forEach(e => e.hidden = v !== "pass");
+  render();
+}
+$("v-pass").onclick = () => { location.hash = "pass"; view("pass"); };
+$("v-rfi").onclick = () => { location.hash = "interference"; view("rfi"); };
+addEventListener("hashchange", () => view(location.hash === "#interference" ? "rfi" : "pass"));
+$("play").onclick = () => setPlaying(!st.playing);
+$("time").oninput = e => { st.t = Number(e.target.value); render(); };
+$("inr").oninput = e => { st.inr = Number(e.target.value); render(); };
+addEventListener("keydown", e => {
+  if (st.view !== "pass" || /INPUT|SELECT|BUTTON/.test(e.target.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); setPlaying(!st.playing); }
+  if (e.code === "ArrowLeft" || e.code === "ArrowRight") { e.preventDefault(); st.t += e.code === "ArrowLeft" ? -10 : 10; setRange(); render(); }
+});
+addEventListener("resize", render);
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+setRange();
+view(location.hash === "#interference" ? "rfi" : "pass");
+if (document.fonts) document.fonts.ready.then(render);
+</script>
+</body>
+</html>
